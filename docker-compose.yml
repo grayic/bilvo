@@ -1,0 +1,13 @@
+services:
+  bilvo:
+    build: .
+    image: bilvo-self-hosted
+    ports:
+      - "127.0.0.1:3000:3000"      # only this computer can open it; see README before opening it to a network
+    volumes:
+      - bilvo-data:/home/gs        # your sites, chats and AI sign-ins
+    environment:
+      - BILVO_PASSWORD=${BILVO_PASSWORD:-}
+    restart: unless-stopped
+volumes:
+  bilvo-data:

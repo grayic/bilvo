@@ -1,0 +1,13 @@
+/* type.css — Gloock Statement. Load AFTER tokens.css. Made by typography/type.py */
+@import url("https://fonts.googleapis.com/css2?family=Gloock:wght@400&family=Inter:wght@400;500&display=swap");
+:root {
+  --font-display: "Gloock", Georgia, 'Times New Roman', serif;
+  --font: "Inter", system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.t-h1 { letter-spacing: -0.02em; font-weight: 400; line-height: 1.02; }
+.t-display { letter-spacing: -0.02em; font-weight: 400; line-height: 1.02; }
+.t-h2 { letter-spacing: -0.02em; font-weight: 400; line-height: 1.02; }
+.t-h3 { letter-spacing: -0.01em; font-weight: 400; line-height: 1.1; }
+.t-h4 { letter-spacing: -0.01em; font-weight: 400; }
+.t-eyebrow { letter-spacing: -0.01em; font-weight: 400; }
+.price { letter-spacing: -0.01em; font-weight: 400; }

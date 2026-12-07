@@ -1,0 +1,1471 @@
+{
+ "id": "raylo-cleaning",
+ "style": "Raylo",
+ "skill": "raylo",
+ "variant": "cleaning",
+ "name": "Cleaning",
+ "kind": [
+  "home-services"
+ ],
+ "best_for": [
+  "solar installers",
+  "roofers",
+  "plumbers",
+  "HVAC",
+  "cleaning companies",
+  "landscapers",
+  "electricians"
+ ],
+ "colors": [
+  "#F6F3EF",
+  "#F4823B",
+  "#291D17"
+ ],
+ "summary": "A warm, photo-led website for local trades \u2014 solar, roofing, plumbing, HVAC, cleaning \u2014 with rating chips, photo service cards, reviews and a booking page.",
+ "meta": {
+  "title": "Tidyhaus \u2014 Weekly home cleaning for Chicago families",
+  "description": ""
+ },
+ "sections": [
+  "footer",
+  "hero",
+  "pricing",
+  "section",
+  "section-2",
+  "section-3",
+  "section-4",
+  "section-5",
+  "section-6",
+  "section-7",
+  "section-8",
+  "section-9",
+  "work"
+ ],
+ "slots": [
+  {
+   "id": "s1",
+   "section": "hero",
+   "kind": "link",
+   "tag": "a",
+   "words": 3,
+   "text": "Skip to content",
+   "parts": 1
+  },
+  {
+   "id": "s2",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Tidyhaus",
+   "parts": 1
+  },
+  {
+   "id": "s3",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 2,
+   "text": "Your cleaner",
+   "parts": 1
+  },
+  {
+   "id": "s4",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 3,
+   "text": "What we clean",
+   "parts": 1
+  },
+  {
+   "id": "s5",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Prices",
+   "parts": 1
+  },
+  {
+   "id": "s6",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Reviews",
+   "parts": 1
+  },
+  {
+   "id": "s7",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "FAQ",
+   "parts": 1
+  },
+  {
+   "id": "s8",
+   "section": "section",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Get my price",
+   "parts": 1
+  },
+  {
+   "id": "s9",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 2,
+   "text": "Your cleaner",
+   "parts": 1
+  },
+  {
+   "id": "s10",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 3,
+   "text": "What we clean",
+   "parts": 1
+  },
+  {
+   "id": "s11",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Prices",
+   "parts": 1
+  },
+  {
+   "id": "s12",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Reviews",
+   "parts": 1
+  },
+  {
+   "id": "s13",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "FAQ",
+   "parts": 1
+  },
+  {
+   "id": "s14",
+   "section": "section",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Get my price",
+   "parts": 1
+  },
+  {
+   "id": "s15",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 4,
+   "text": "G 4.9 on Google",
+   "parts": 2
+  },
+  {
+   "id": "s16",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 4,
+   "text": "Y 4.8 on Yelp",
+   "parts": 2
+  },
+  {
+   "id": "s17",
+   "section": "section-2",
+   "kind": "heading",
+   "tag": "h1",
+   "words": 8,
+   "text": "Same cleaner. Same day. A clean Chicago home.",
+   "parts": 1
+  },
+  {
+   "id": "s18",
+   "section": "section-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 11,
+   "text": "Weekly or every-two-week cleans for busy families. Eco products, free re-cleans.",
+   "parts": 1
+  },
+  {
+   "id": "s19",
+   "section": "section-2",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Get my price",
+   "parts": 1
+  },
+  {
+   "id": "s20",
+   "section": "section-2",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Meet Ana",
+   "parts": 1
+  },
+  {
+   "id": "s21",
+   "section": "section-2",
+   "kind": "text",
+   "tag": "figcaption",
+   "words": 3,
+   "text": "Cleaned this morning",
+   "parts": 1
+  },
+  {
+   "id": "s22",
+   "section": "work",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Sound familiar?",
+   "parts": 1
+  },
+  {
+   "id": "s23",
+   "section": "work",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 7,
+   "text": "You hired help and got more work",
+   "parts": 1
+  },
+  {
+   "id": "s24",
+   "section": "work",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "The old way",
+   "parts": 1
+  },
+  {
+   "id": "s25",
+   "section": "work",
+   "kind": "text",
+   "tag": "p",
+   "words": 7,
+   "text": "\u201cYou raced home at six. Nobody came.\u201d",
+   "parts": 1
+  },
+  {
+   "id": "s26",
+   "section": "work",
+   "kind": "text",
+   "tag": "p",
+   "words": 17,
+   "text": "One fixed slot, yours. If your cleaner is sick, you hear by 8am with a named backup.",
+   "parts": 2
+  },
+  {
+   "id": "s27",
+   "section": "work",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "The old way",
+   "parts": 1
+  },
+  {
+   "id": "s28",
+   "section": "work",
+   "kind": "text",
+   "tag": "p",
+   "words": 8,
+   "text": "\u201cA new stranger, and the alarm code. Again.\u201d",
+   "parts": 1
+  },
+  {
+   "id": "s29",
+   "section": "work",
+   "kind": "text",
+   "tag": "p",
+   "words": 13,
+   "text": "The same vetted cleaner. She learns your home, your dog and your rules.",
+   "parts": 2
+  },
+  {
+   "id": "s30",
+   "section": "work",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "The old way",
+   "parts": 1
+  },
+  {
+   "id": "s31",
+   "section": "work",
+   "kind": "text",
+   "tag": "p",
+   "words": 8,
+   "text": "\u201cCrumbs under the toaster. Dust on the stairs.\u201d",
+   "parts": 1
+  },
+  {
+   "id": "s32",
+   "section": "work",
+   "kind": "text",
+   "tag": "p",
+   "words": 11,
+   "text": "A checklist and a photo. Anything missed, we come back free.",
+   "parts": 2
+  },
+  {
+   "id": "s33",
+   "section": "section-3",
+   "kind": "text",
+   "tag": "figcaption",
+   "words": 8,
+   "text": "AR Ana Ram\u00edrez Your cleaner \u00b7 Fridays, 9am",
+   "parts": 3
+  },
+  {
+   "id": "s34",
+   "section": "section-3",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Your cleaner",
+   "parts": 1
+  },
+  {
+   "id": "s35",
+   "section": "section-3",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 6,
+   "text": "One person who knows your home",
+   "parts": 1
+  },
+  {
+   "id": "s36",
+   "section": "section-3",
+   "kind": "text",
+   "tag": "p",
+   "words": 19,
+   "text": "You meet her on the first visit. After that it\u2019s Ana, same day, same time, until you say otherwise.",
+   "parts": 1
+  },
+  {
+   "id": "s37",
+   "section": "section-3",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "6 yrs cleaning homes",
+   "parts": 2
+  },
+  {
+   "id": "s38",
+   "section": "section-3",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "9 families a week",
+   "parts": 2
+  },
+  {
+   "id": "s39",
+   "section": "section-3",
+   "kind": "list item",
+   "tag": "li",
+   "words": 3,
+   "text": "4.98 her rating",
+   "parts": 2
+  },
+  {
+   "id": "s40",
+   "section": "section-3",
+   "kind": "list item",
+   "tag": "li",
+   "words": 10,
+   "text": "Background and references checked before she meets a single family.",
+   "parts": 2
+  },
+  {
+   "id": "s41",
+   "section": "section-3",
+   "kind": "list item",
+   "tag": "li",
+   "words": 8,
+   "text": "40 hours of training on our checklist first.",
+   "parts": 2
+  },
+  {
+   "id": "s42",
+   "section": "section-3",
+   "kind": "list item",
+   "tag": "li",
+   "words": 9,
+   "text": "Our employee, insured and bonded. Never a gig app.",
+   "parts": 2
+  },
+  {
+   "id": "s43",
+   "section": "section-4",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Every visit",
+   "parts": 1
+  },
+  {
+   "id": "s44",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 6,
+   "text": "The same checklist in every room",
+   "parts": 1
+  },
+  {
+   "id": "s45",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 13,
+   "text": "Ana ticks it off and texts you a photo before she locks up.",
+   "parts": 1
+  },
+  {
+   "id": "s46",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "b",
+   "words": 6,
+   "text": "Visit sheet \u00b7 Fri 14 Mar",
+   "parts": 1
+  },
+  {
+   "id": "s47",
+   "section": "section-4",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Done 2:40 pm",
+   "parts": 1
+  },
+  {
+   "id": "s48",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 1,
+   "text": "Kitchen",
+   "parts": 1
+  },
+  {
+   "id": "s49",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Counters, sink and taps",
+   "parts": 1
+  },
+  {
+   "id": "s50",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Outside of fridge and oven",
+   "parts": 1
+  },
+  {
+   "id": "s51",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Floors swept and mopped",
+   "parts": 1
+  },
+  {
+   "id": "s52",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 1,
+   "text": "Bathrooms",
+   "parts": 1
+  },
+  {
+   "id": "s53",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Toilet, tub and shower scrubbed",
+   "parts": 1
+  },
+  {
+   "id": "s54",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Mirrors and chrome polished",
+   "parts": 1
+  },
+  {
+   "id": "s55",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Towels folded, bins emptied",
+   "parts": 1
+  },
+  {
+   "id": "s56",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 1,
+   "text": "Bedrooms",
+   "parts": 1
+  },
+  {
+   "id": "s57",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Beds made, sheets on request",
+   "parts": 1
+  },
+  {
+   "id": "s58",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Every reachable surface dusted",
+   "parts": 1
+  },
+  {
+   "id": "s59",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Vacuumed under the bed",
+   "parts": 1
+  },
+  {
+   "id": "s60",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Living areas",
+   "parts": 1
+  },
+  {
+   "id": "s61",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Sofas vacuumed, cushions plumped",
+   "parts": 1
+  },
+  {
+   "id": "s62",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Baseboards and switches wiped",
+   "parts": 1
+  },
+  {
+   "id": "s63",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Toys back in the basket",
+   "parts": 1
+  },
+  {
+   "id": "s64",
+   "section": "pricing",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Prices",
+   "parts": 1
+  },
+  {
+   "id": "s65",
+   "section": "pricing",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 6,
+   "text": "See your price before anyone visits",
+   "parts": 1
+  },
+  {
+   "id": "s66",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 13,
+   "text": "Pick how often and how big. No contract: skip or pause any week.",
+   "parts": 1
+  },
+  {
+   "id": "s67",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 2,
+   "text": "How often",
+   "parts": 1
+  },
+  {
+   "id": "s68",
+   "section": "pricing",
+   "kind": "button",
+   "tag": "button",
+   "words": 2,
+   "text": "Every week",
+   "parts": 1
+  },
+  {
+   "id": "s69",
+   "section": "pricing",
+   "kind": "button",
+   "tag": "button",
+   "words": 3,
+   "text": "Every two weeks",
+   "parts": 1
+  },
+  {
+   "id": "s70",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 1,
+   "text": "Bedrooms",
+   "parts": 1
+  },
+  {
+   "id": "s71",
+   "section": "pricing",
+   "kind": "button",
+   "tag": "button",
+   "words": 1,
+   "text": "1\u20132",
+   "parts": 1
+  },
+  {
+   "id": "s72",
+   "section": "pricing",
+   "kind": "button",
+   "tag": "button",
+   "words": 1,
+   "text": "3",
+   "parts": 1
+  },
+  {
+   "id": "s73",
+   "section": "pricing",
+   "kind": "button",
+   "tag": "button",
+   "words": 1,
+   "text": "4+",
+   "parts": 1
+  },
+  {
+   "id": "s74",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 3,
+   "text": "$149 per visit",
+   "parts": 2
+  },
+  {
+   "id": "s75",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 10,
+   "text": "About 3.5 hours \u00b7 weekly saves you $20 a visit",
+   "parts": 1
+  },
+  {
+   "id": "s76",
+   "section": "pricing",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Book this plan",
+   "parts": 1
+  },
+  {
+   "id": "s77",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 3,
+   "text": "Every visit includes",
+   "parts": 1
+  },
+  {
+   "id": "s78",
+   "section": "pricing",
+   "kind": "list item",
+   "tag": "li",
+   "words": 7,
+   "text": "The same cleaner in your fixed slot",
+   "parts": 2
+  },
+  {
+   "id": "s79",
+   "section": "pricing",
+   "kind": "list item",
+   "tag": "li",
+   "words": 9,
+   "text": "Eco products and kit , all brought by us",
+   "parts": 2
+  },
+  {
+   "id": "s80",
+   "section": "pricing",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Free re-clean within 24 hours",
+   "parts": 2
+  },
+  {
+   "id": "s81",
+   "section": "pricing",
+   "kind": "list item",
+   "tag": "li",
+   "words": 6,
+   "text": "Photo report when she locks up",
+   "parts": 2
+  },
+  {
+   "id": "s82",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 9,
+   "text": "Your first visit is a deep clean: +$60, once.",
+   "parts": 1
+  },
+  {
+   "id": "s83",
+   "section": "section-5",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Reviews",
+   "parts": 1
+  },
+  {
+   "id": "s84",
+   "section": "section-5",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 6,
+   "text": "418 Chicago families rate us 4.9",
+   "parts": 1
+  },
+  {
+   "id": "s85",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "p",
+   "words": 1,
+   "text": "4.9",
+   "parts": 1
+  },
+  {
+   "id": "s86",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "p",
+   "words": 8,
+   "text": "From 418 reviews on Google, Yelp and Facebook",
+   "parts": 1
+  },
+  {
+   "id": "s87",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "G Google 4.9 \u00b7 312",
+   "parts": 3
+  },
+  {
+   "id": "s88",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Y Yelp 4.8 \u00b7 74",
+   "parts": 3
+  },
+  {
+   "id": "s89",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "F Facebook 5.0 \u00b7 32",
+   "parts": 3
+  },
+  {
+   "id": "s90",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "5 93%",
+   "parts": 2
+  },
+  {
+   "id": "s91",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "4 5%",
+   "parts": 2
+  },
+  {
+   "id": "s92",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "3 1%",
+   "parts": 2
+  },
+  {
+   "id": "s93",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "2 1%",
+   "parts": 2
+  },
+  {
+   "id": "s94",
+   "section": "section-5",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "1 0%",
+   "parts": 2
+  },
+  {
+   "id": "s95",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "blockquote",
+   "words": 14,
+   "text": "\u201cTwo cleaners ghosted us before Tidyhaus. Ana hasn\u2019t missed a Friday in 14 months.\u201d",
+   "parts": 1
+  },
+  {
+   "id": "s96",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "cite",
+   "words": 7,
+   "text": "Megan O\u2019Brien Roscoe Village \u00b7 Google review",
+   "parts": 2
+  },
+  {
+   "id": "s97",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "blockquote",
+   "words": 16,
+   "text": "\u201cI texted a photo of a smudged oven door. She was back next morning, no argument.\u201d",
+   "parts": 1
+  },
+  {
+   "id": "s98",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "cite",
+   "words": 7,
+   "text": "Darnell Washington Logan Square \u00b7 Yelp review",
+   "parts": 2
+  },
+  {
+   "id": "s99",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "blockquote",
+   "words": 13,
+   "text": "\u201cNo bleach smell, the dog adores her, and we get our Saturdays back.\u201d",
+   "parts": 1
+  },
+  {
+   "id": "s100",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "cite",
+   "words": 6,
+   "text": "Priya Shah Evanston \u00b7 Facebook review",
+   "parts": 2
+  },
+  {
+   "id": "s101",
+   "section": "section-6",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Our re-clean promise",
+   "parts": 1
+  },
+  {
+   "id": "s102",
+   "section": "section-6",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 7,
+   "text": "Missed a spot? We come back free",
+   "parts": 1
+  },
+  {
+   "id": "s103",
+   "section": "section-6",
+   "kind": "text",
+   "tag": "p",
+   "words": 20,
+   "text": "Text us a photo within two days. Ana returns within 24 hours and fixes it, no charge, no awkward call.",
+   "parts": 1
+  },
+  {
+   "id": "s104",
+   "section": "section-6",
+   "kind": "list item",
+   "tag": "li",
+   "words": 8,
+   "text": "1 Text a photo Any time, any room",
+   "parts": 3
+  },
+  {
+   "id": "s105",
+   "section": "section-6",
+   "kind": "list item",
+   "tag": "li",
+   "words": 10,
+   "text": "2 We reply in 1 hour Mon to Sat, 7am\u20137pm",
+   "parts": 3
+  },
+  {
+   "id": "s106",
+   "section": "section-6",
+   "kind": "list item",
+   "tag": "li",
+   "words": 7,
+   "text": "3 Fixed within 24h Free, every time",
+   "parts": 3
+  },
+  {
+   "id": "s107",
+   "section": "section-6",
+   "kind": "text",
+   "tag": "figcaption",
+   "words": 6,
+   "text": "Re-cleans needed: 1 in 60 visits",
+   "parts": 1
+  },
+  {
+   "id": "s108",
+   "section": "section-7",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Eco products",
+   "parts": 1
+  },
+  {
+   "id": "s109",
+   "section": "section-7",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 7,
+   "text": "Safe for crawling babies and curious dogs",
+   "parts": 1
+  },
+  {
+   "id": "s110",
+   "section": "section-7",
+   "kind": "text",
+   "tag": "p",
+   "words": 18,
+   "text": "Plant-based cleaners in refillable bottles. No bleach, no ammonia, no fake-lemon headache. We bring everything; you buy nothing.",
+   "parts": 1
+  },
+  {
+   "id": "s111",
+   "section": "section-7",
+   "kind": "list item",
+   "tag": "li",
+   "words": 1,
+   "text": "Plant-based",
+   "parts": 1
+  },
+  {
+   "id": "s112",
+   "section": "section-7",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "Fragrance-free option",
+   "parts": 1
+  },
+  {
+   "id": "s113",
+   "section": "section-7",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "Refillable bottles",
+   "parts": 1
+  },
+  {
+   "id": "s114",
+   "section": "section-7",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "Washable microfibre",
+   "parts": 1
+  },
+  {
+   "id": "s115",
+   "section": "section-8",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Questions",
+   "parts": 1
+  },
+  {
+   "id": "s116",
+   "section": "section-8",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 4,
+   "text": "Before your first clean",
+   "parts": 1
+  },
+  {
+   "id": "s117",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "p",
+   "words": 6,
+   "text": "What Chicago parents ask us most.",
+   "parts": 1
+  },
+  {
+   "id": "s118",
+   "section": "section-8",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 5,
+   "text": "Talk to a real person",
+   "parts": 1
+  },
+  {
+   "id": "s119",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "p",
+   "words": 9,
+   "text": "Call or text, Monday to Saturday, 7am to 7pm.",
+   "parts": 1
+  },
+  {
+   "id": "s120",
+   "section": "section-8",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Call (312) 555-0186",
+   "parts": 1
+  },
+  {
+   "id": "s121",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "summary",
+   "words": 6,
+   "text": "Do I need to be home?",
+   "parts": 1
+  },
+  {
+   "id": "s122",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "div",
+   "words": 19,
+   "text": "No. Most families leave a key or a door code. Your cleaner locks up and texts you a photo.",
+   "parts": 1
+  },
+  {
+   "id": "s123",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "summary",
+   "words": 8,
+   "text": "What if my cleaner is sick or away?",
+   "parts": 1
+  },
+  {
+   "id": "s124",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "div",
+   "words": 21,
+   "text": "You hear by 8am. We send a named backup who has read your home notes, or you skip that visit free.",
+   "parts": 1
+  },
+  {
+   "id": "s125",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "summary",
+   "words": 4,
+   "text": "Is there a contract?",
+   "parts": 1
+  },
+  {
+   "id": "s126",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "div",
+   "words": 11,
+   "text": "No. Pause, skip or cancel any time with 48 hours\u2019 notice.",
+   "parts": 1
+  },
+  {
+   "id": "s127",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "summary",
+   "words": 4,
+   "text": "Are your cleaners insured?",
+   "parts": 1
+  },
+  {
+   "id": "s128",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "div",
+   "words": 14,
+   "text": "Yes. Every cleaner is our employee, background-checked, insured and bonded up to $1 million.",
+   "parts": 1
+  },
+  {
+   "id": "s129",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "summary",
+   "words": 5,
+   "text": "Which areas do you cover?",
+   "parts": 1
+  },
+  {
+   "id": "s130",
+   "section": "section-8",
+   "kind": "text",
+   "tag": "div",
+   "words": 11,
+   "text": "Chicago north of Roosevelt Road, plus Evanston, Oak Park and Skokie.",
+   "parts": 1
+  },
+  {
+   "id": "s131",
+   "section": "section-9",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 6,
+   "text": "Come home to clean this Friday",
+   "parts": 1
+  },
+  {
+   "id": "s132",
+   "section": "section-9",
+   "kind": "text",
+   "tag": "p",
+   "words": 14,
+   "text": "Get your price in 30 seconds and meet your cleaner on the first visit.",
+   "parts": 1
+  },
+  {
+   "id": "s133",
+   "section": "section-9",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Get my price",
+   "parts": 1
+  },
+  {
+   "id": "s134",
+   "section": "section-9",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Call (312) 555-0186",
+   "parts": 1
+  },
+  {
+   "id": "s135",
+   "section": "section-9",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 3,
+   "text": "Vetted and insured",
+   "parts": 1
+  },
+  {
+   "id": "s136",
+   "section": "section-9",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Every cleaner is our employee.",
+   "parts": 1
+  },
+  {
+   "id": "s137",
+   "section": "section-9",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Same cleaner",
+   "parts": 1
+  },
+  {
+   "id": "s138",
+   "section": "section-9",
+   "kind": "text",
+   "tag": "p",
+   "words": 6,
+   "text": "One person, your slot, every visit.",
+   "parts": 1
+  },
+  {
+   "id": "s139",
+   "section": "section-9",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Free re-clean",
+   "parts": 1
+  },
+  {
+   "id": "s140",
+   "section": "section-9",
+   "kind": "text",
+   "tag": "p",
+   "words": 4,
+   "text": "Back within 24 hours.",
+   "parts": 1
+  },
+  {
+   "id": "s141",
+   "section": "footer",
+   "kind": "text",
+   "tag": "p",
+   "words": 1,
+   "text": "Contact",
+   "parts": 1
+  },
+  {
+   "id": "s142",
+   "section": "footer",
+   "kind": "text",
+   "tag": "p",
+   "words": 10,
+   "text": "Tidyhaus Home Cleaning 4710 N Lincoln Ave Chicago, IL 60625",
+   "parts": 3
+  },
+  {
+   "id": "s143",
+   "section": "footer",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "hello@tidyhaus.example",
+   "parts": 1
+  },
+  {
+   "id": "s144",
+   "section": "footer",
+   "kind": "link",
+   "tag": "a",
+   "words": 2,
+   "text": "(312) 555-0186",
+   "parts": 1
+  },
+  {
+   "id": "s145",
+   "section": "footer",
+   "kind": "text",
+   "tag": "p",
+   "words": 1,
+   "text": "Cleaning",
+   "parts": 1
+  },
+  {
+   "id": "s146",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "Weekly cleaning",
+   "parts": 1
+  },
+  {
+   "id": "s147",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 3,
+   "text": "Every two weeks",
+   "parts": 1
+  },
+  {
+   "id": "s148",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "Room checklist",
+   "parts": 1
+  },
+  {
+   "id": "s149",
+   "section": "footer",
+   "kind": "text",
+   "tag": "p",
+   "words": 1,
+   "text": "Tidyhaus",
+   "parts": 1
+  },
+  {
+   "id": "s150",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 2,
+   "text": "Our cleaners",
+   "parts": 1
+  },
+  {
+   "id": "s151",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 1,
+   "text": "Reviews",
+   "parts": 1
+  },
+  {
+   "id": "s152",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 1,
+   "text": "FAQ",
+   "parts": 1
+  },
+  {
+   "id": "s153",
+   "section": "footer",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Tidyhaus",
+   "parts": 1
+  },
+  {
+   "id": "s154",
+   "section": "footer",
+   "kind": "text",
+   "tag": "span",
+   "words": 6,
+   "text": "\u00a9 2026 Tidyhaus Home Cleaning, Chicago.",
+   "parts": 1
+  }
+ ],
+ "images": [
+  {
+   "id": "p1",
+   "section": "section-2",
+   "alt": "Bright white kitchen and living room, freshly cleaned, with sun on the wood floor",
+   "src": "assets/hero.webp"
+  },
+  {
+   "id": "p2",
+   "section": "section-3",
+   "alt": "Tidyhaus cleaner in yellow gloves wiping a white table by a window",
+   "src": "assets/cleaner.webp"
+  },
+  {
+   "id": "p3",
+   "section": "section-4",
+   "alt": "Cleaner mopping a bright bedroom floor beside white curtains",
+   "src": "assets/rooms.webp"
+  },
+  {
+   "id": "p4",
+   "section": "section-6",
+   "alt": "Parents relaxing with their baby on a white sofa in a sunlit living room",
+   "src": "assets/family.webp"
+  },
+  {
+   "id": "p5",
+   "section": "section-7",
+   "alt": "Refillable aluminium spray bottles and a natural brush in morning sun",
+   "src": "assets/eco.webp"
+  },
+  {
+   "id": "p6",
+   "section": "section-9",
+   "alt": "Girl reading under a blanket on a white sofa in a bright, tidy living room",
+   "src": "assets/cta.webp"
+  }
+ ],
+ "version": 1
+}

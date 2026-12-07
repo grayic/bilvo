@@ -1,0 +1,3 @@
+/* type-fix.css — written by typography/typecheck.py --fix. Safe, selector-level typography repairs. */
+h1, h2, h3 { text-wrap: balance; }
+div.wrap > figure.v-hero-c__media.th-hero__media > figcaption.v-chip { line-height: 1.5; }

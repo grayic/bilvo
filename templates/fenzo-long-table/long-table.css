@@ -1,0 +1,214 @@
+/* Long Table — build layer on top of tokens.css + fenzo.css + palette.css + type.css.
+   Prefix lt-. Tokens only: colours come from palette.css, faces from type.css. Square corners, no shadows. */
+
+body.lt { background: var(--bg); }
+.lt .t-h1, .lt .t-h2, .lt .t-display { letter-spacing: -.005em; }
+.lt .t-h3, .lt .t-h4, .lt .t-eyebrow { letter-spacing: 0; }
+.lt .t-lead { max-width: 34em; }
+
+/* ── Header D: indigo utility strip (early-bird + dates) over the paper bar ── */
+.lt-head { position: relative; }
+.lt-head .site-head__in { padding-top: 18px; padding-bottom: 6px; }
+.lt-head .logo .mark { color: var(--accent); width: 44px; }
+.lt-head .v-strip__in .lt-strip__deal { color: var(--on-dark); font-weight: 500; }
+
+/* ── HERO D: giant caps statement on paper over the tilted stage (the one tilted moment) ── */
+.lt-hero { padding-top: 44px; }
+.lt-hero__head { width: min(1180px, 100% - 2 * var(--gutter)); margin: 0 auto; display: grid; justify-items: center; gap: 24px; text-align: center; }
+.lt-hero__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font: 500 16px/1.5 var(--font); color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
+.lt-hero__meta span { display: inline-flex; align-items: center; gap: 8px; }
+.lt-hero__meta .ic { width: 18px; height: 18px; color: var(--accent); }
+.lt-hero__title { font-size: clamp(50px, 8.2vw, 118px); line-height: 1; max-width: 1180px; }
+.lt-hero .t-lead { max-width: 560px; }
+.lt-hero__btns { justify-content: center; }
+.lt-stage { position: relative; margin-top: 52px; height: clamp(560px, 52vw, 750px); background: var(--band); overflow: hidden; container-type: inline-size; }
+.lt-stage__ph { position: absolute; margin: 0; overflow: hidden; transform: rotate(var(--tilt)); }
+.lt-stage__ph img { width: 100%; height: 100%; object-fit: cover; }
+.lt-stage__ph--a { left: 3cqw; top: 7cqw; width: 41cqw; height: 39cqw; }
+.lt-stage__ph--b { right: -2cqw; top: -5cqw; width: 34cqw; height: 27cqw; }
+.lt-stage__ph--c { right: 4cqw; top: 26cqw; width: 22cqw; height: 24cqw; }
+.lt-stage__sq { position: absolute; left: 47cqw; top: -6cqw; width: 20cqw; height: auto; transform: rotate(-18deg); pointer-events: none; }
+.lt-glance { position: absolute; left: 41.5cqw; top: 8cqw; width: 33cqw; padding: 2.4cqw 2.4cqw 2.2cqw; background: var(--surface); transform: rotate(var(--tilt)); display: grid; gap: 1.5cqw; }
+.lt-glance__top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 1.2cqw; border-bottom: 1px solid var(--text); }
+.lt-glance__top .t-h4 { font-size: max(20px, 2cqw); }
+.lt-glance__date { font: 500 max(14px, 1.05cqw)/1.4 var(--font); color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.lt-glance__list { display: grid; gap: 1.6cqw; }
+.lt-glance__row { display: grid; grid-template-columns: 6.4cqw 1fr; gap: 1.4cqw; align-items: baseline; padding-bottom: 1.6cqw; background: url(assets/art/rule-hand.svg) left bottom / 100% 2px no-repeat; }
+.lt-glance__row:last-child { padding-bottom: 0; background: none; }
+.lt-glance__time { font: 400 max(18px, 1.7cqw)/1.2 var(--font-display); color: var(--accent); white-space: nowrap; }
+.lt-glance__what { display: grid; }
+.lt-glance__t { font: 500 max(16px, 1.25cqw)/1.35 var(--font); color: var(--text); }
+.lt-glance__s { font: 400 max(14px, 1.05cqw)/1.45 var(--font); color: var(--text-2); }
+.lt-glance .btn { min-height: max(46px, 3.6cqw); }
+
+/* ── SPEAKERS rail (library: team rail) ── */
+.lt-speakers .rail-head .t-h2 { max-width: 620px; }
+.lt-speakers .rail > * { flex-basis: calc((100% - 3 * var(--card-gap)) / 4); }
+.lt-speakers .ab-person { align-items: flex-start; text-align: left; }
+.lt-speakers .ab-person__ph { margin-bottom: 22px; }
+.lt-speakers .ab-person .t-h4 { margin-bottom: 8px; }
+.lt-speakers .ab-person__role { font-size: 16px; }
+.lt-person__talk { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font: 500 16px/1.45 var(--font); color: var(--accent-deep); }
+
+/* ── PROGRAMME [new]: dark band, two day columns of ticket stubs (stub + seam notches + body) ── */
+.lt-prog { margin-top: var(--section); padding-block: var(--section); background: var(--band); }
+.lt-prog__head { width: min(640px, 100% - 2 * var(--gutter)); margin: 0 auto var(--head-gap); display: grid; gap: 24px; justify-items: center; text-align: center; }
+.lt-prog__head .t-h2 { color: var(--on-dark); }
+.lt-prog__head .t-lead { color: var(--on-dark-2); }
+.lt-prog__days { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+.lt-day__title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--line-dark); }
+.lt-day__title .t-h3 { color: var(--on-dark); }
+.lt-day__date { font: 500 16px/1.5 var(--font); color: var(--zest); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.lt-stubs { display: grid; gap: 16px; }
+.lt-stub { position: relative; display: grid; grid-template-columns: 128px 1fr; background: var(--surface); }
+.lt-stub::before, .lt-stub::after { content: ""; position: absolute; left: 116px; width: 24px; height: 24px; border-radius: 50%; background: var(--band); }
+.lt-stub::before { top: -12px; } .lt-stub::after { bottom: -12px; }
+.lt-stub__when { display: grid; align-content: start; gap: 6px; padding: 24px 20px 24px 24px; border-right: 1px dashed var(--line); }
+.lt-stub__time { font: 400 28px/1.1 var(--font-display); color: var(--accent); }
+.lt-stub__room { font: 400 15px/1.4 var(--font); color: var(--text-2); }
+.lt-stub__body { display: grid; align-content: start; gap: 8px; padding: 24px 24px 24px 28px; }
+.lt-stub__kind { font: 600 14px/1.4 var(--font); color: var(--accent-deep); text-transform: uppercase; letter-spacing: .06em; }
+.lt-stub__body .t-h4 { font-size: clamp(20px, 1.6vw, 24px); }
+.lt-stub__who { font: 400 16px/1.5 var(--font); color: var(--text-2); }
+.lt-stub--dinner { background: var(--accent-soft); }
+.lt-prog__foot { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 48px; }
+
+/* ── WORKSHOPS [new]: big square photo + overlapping small photo left; eyebrow, H2 and seat list right ── */
+.lt-work__in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 88px; align-items: center; }
+.lt-work__media { position: relative; padding-bottom: 96px; }
+.lt-work__big { width: 86%; aspect-ratio: 4 / 5; object-fit: cover; }
+.lt-work__small { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 3; object-fit: cover; border: 10px solid var(--bg); }
+.lt-work__copy { display: grid; gap: 28px; justify-items: start; }
+.lt-work__copy .vrule { height: 64px; }
+.lt-seats { width: 100%; display: grid; }
+.lt-seat { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.lt-seat:first-child { border-top: 1px solid var(--line); }
+.lt-seat .t-h4 { font-size: clamp(20px, 1.7vw, 24px); }
+.lt-seat p { grid-column: 1; font: 400 16px/1.5 var(--font); color: var(--text-2); }
+.lt-seat__n { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 400 22px/1.1 var(--font-display); color: var(--accent); text-align: right; white-space: nowrap; }
+.lt-seat__n small { display: block; margin-top: 4px; font: 400 14px/1.3 var(--font); color: var(--text-2); }
+
+/* ── SPEAKERS' DINNER [new]: centred head, then a full-bleed photo with a white place card (menu by kitchen) ── */
+.lt-dinner__head { width: min(620px, 100% - 2 * var(--gutter)); margin: 0 auto 48px; display: grid; gap: 24px; justify-items: center; text-align: center; }
+.lt-dinner__stage { position: relative; min-height: 800px; display: flex; align-items: center; justify-content: flex-end; padding: 80px max(var(--gutter), (100% - var(--container)) / 2); overflow: hidden; }
+.lt-dinner__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.lt-place { position: relative; z-index: 1; width: min(500px, 100%); padding: 36px 36px 32px; background: var(--surface); display: grid; gap: 22px; }
+.lt-place__when { font: 500 15px/1.4 var(--font); color: var(--accent-deep); text-transform: uppercase; letter-spacing: .06em; }
+.lt-place__list { display: grid; }
+.lt-place__list li { display: grid; gap: 4px; padding: 16px 0; background: url(assets/art/rule-hand.svg) left bottom / 100% 2px no-repeat; }
+.lt-place__list li:last-child { background: none; }
+.lt-place__list .t-h4 { font-size: 22px; }
+.lt-place__list p { font: 400 16px/1.5 var(--font); color: var(--text-2); }
+.lt-place__price { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 4px; }
+.lt-place__price span:last-child { font: 400 16px/1.5 var(--font); color: var(--text-2); text-align: right; }
+
+/* ── TICKETS (library: pricing-a, three tier cards; the early-bird card is on the band) ── */
+.lt-tickets .v-head .t-lead { max-width: 560px; }
+.lt-tickets .v-set__body { padding: 32px; gap: 22px; }
+.lt-tier__tag { font: 600 14px/1.4 var(--font); color: var(--accent-deep); text-transform: uppercase; letter-spacing: .06em; }
+.lt-tickets .v-set--forest .lt-tier__tag { color: var(--zest); }
+.lt-tickets .v-set__price .price { font-size: 56px; line-height: 1; }
+.lt-tickets .v-set--forest .btn--line-zest:hover { color: var(--band); }
+.lt-tickets__note { margin-top: 28px; text-align: center; font: 400 16px/1.5 var(--font); color: var(--text-2); }
+
+/* ── VOICES (library: proof-a notebook notes) on the indigo band ── */
+.lt-voices .note blockquote { font-size: clamp(20px, 1.7vw, 24px); }
+.lt-voices .note__name { font-size: 18px; }
+.lt-note__where { display: block; margin-top: 4px; font: 400 15px/1.4 var(--font); color: var(--text-2); }
+
+/* ── PARTNERS [new]: centred head + six boxed partner cells, wordmark + what they bring ── */
+.lt-partners__head { text-align: center; margin: 0 auto 48px; max-width: 620px; display: grid; gap: 20px; justify-items: center; }
+.lt-partners__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--text); border-left: 1px solid var(--text); }
+.lt-partner { display: grid; gap: 10px; align-content: center; justify-items: center; text-align: center; min-height: 168px; padding: 28px 24px; border-right: 1px solid var(--text); border-bottom: 1px solid var(--text); }
+.lt-partner__name { font: 400 30px/1.05 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; color: var(--text); }
+.lt-partner p { font: 400 16px/1.5 var(--font); color: var(--text-2); }
+
+/* ── VENUE (library: locations on paper + collage) ── */
+.lt-venue .locs__head .t-lead { max-width: 560px; margin-top: -16px; }
+.lt-venue .loc__body p { font-size: 16px; margin-bottom: 0; }
+.lt-venue .loc .t-h4 { font-size: 24px; }
+
+/* ── FAQ [new]: split head left, hairline questions right ── */
+.lt-faq__in { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 80px; align-items: start; }
+.lt-faq__head { display: grid; gap: 24px; justify-items: start; position: sticky; top: 40px; }
+.lt-faq__list { border-top: 1px solid var(--text); }
+.lt-q { border-bottom: 1px solid var(--text); }
+.lt-q summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+.lt-q summary::-webkit-details-marker { display: none; }
+.lt-q summary .t-h4 { font-size: clamp(20px, 1.7vw, 24px); }
+.lt-q__ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--text); color: var(--text); transition: background-color .35s var(--ease), color .35s var(--ease); }
+.lt-q__ic .ic { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.lt-q[open] .lt-q__ic { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lt-q[open] .lt-q__ic .ic { transform: rotate(45deg); }
+.lt-q summary:hover .lt-q__ic { background: var(--surface); }
+.lt-q[open] summary:hover .lt-q__ic { background: var(--accent-deep); }
+.lt-q__a { padding: 0 64px 26px 0; font: 400 16px/1.52 var(--font); color: var(--text-2); max-width: 40em; }
+
+/* ── CTA D (library) + FOOTER B (library) ── */
+.lt-cta { margin-top: var(--section); }
+.lt-cta .v-ctaD__in { padding-block: 56px; }
+.lt-cta .t-h2 { max-width: 820px; color: var(--on-dark); font-size: clamp(32px, 3.65vw, 52px); }
+.lt-foot .v-fb__word { font-size: clamp(52px, 14.6vw, 222px); letter-spacing: -.02em; line-height: .9; }
+.lt-foot .v-fcol p a { color: var(--on-dark-2); }
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .lt-work__in { gap: 56px; }
+  .lt-faq__in { gap: 48px; }
+  .lt-speakers .rail > * { flex-basis: calc((100% - 2 * var(--card-gap)) / 3); }
+}
+@media (max-width: 1100px) {
+  .lt-stage { height: auto; padding: 40px var(--gutter); display: grid; gap: 20px; }
+  .lt-stage__ph, .lt-glance { position: static; transform: none; width: 100%; height: auto; }
+  .lt-stage__ph { aspect-ratio: 16 / 10; }
+  .lt-stage__ph--b, .lt-stage__ph--c, .lt-stage__sq { display: none; }
+  .lt-glance { padding: 28px; gap: 18px; }
+  .lt-glance__row { grid-template-columns: 76px 1fr; gap: 16px; padding-bottom: 16px; }
+  .lt-glance__list { gap: 16px; }
+  .lt-glance__top { padding-bottom: 14px; }
+  .lt-prog__days { grid-template-columns: 1fr; gap: 56px; }
+}
+@media (max-width: 900px) {
+  .lt-work__in, .lt-faq__in { grid-template-columns: 1fr; }
+  .lt-faq__head { position: static; }
+  .lt-speakers .rail > * { flex-basis: calc((100% - var(--card-gap)) / 2); }
+  .lt-partners__grid { grid-template-columns: 1fr 1fr; }
+  .lt-dinner__stage { min-height: 0; padding-top: 320px; justify-content: center; }
+}
+@media (max-width: 760px) {
+  .lt { --section: 96px; }
+  .lt-hero { padding-top: 32px; }
+  .lt-stage__ph--a { aspect-ratio: 4 / 5; }
+  .lt-stage__ph--b { display: block; aspect-ratio: 4 / 3; }
+  .lt-stubs { gap: 22px; }
+  .lt-prog__days { gap: 72px; }
+  .lt-hero__title { font-size: 40px; }
+  .lt-hero__meta { font-size: 14px; gap: 6px 18px; }
+  .lt-stage { margin-top: 40px; padding: 24px var(--gutter); }
+  .lt-glance { padding: 22px 20px; }
+  .lt-glance__top { flex-direction: column; gap: 4px; }
+  .lt-speakers .rail > * { flex-basis: 78%; }
+  .lt .rail-head { flex-wrap: wrap; align-items: flex-end; gap: 20px; }
+  .lt .rail-head .t-h2 { min-width: 0; }
+  .lt-stub { grid-template-columns: 96px 1fr; }
+  .lt-stub::before, .lt-stub::after { left: 84px; }
+  .lt-stub__when { padding: 20px 14px 20px 18px; }
+  .lt-stub__time { font-size: 24px; }
+  .lt-stub__body { padding: 20px 18px 20px 20px; }
+  .lt-day__title { flex-direction: column; gap: 4px; }
+  .lt-work__media { padding-bottom: 64px; }
+  .lt-work__big { width: 92%; }
+  .lt-work__small { width: 52%; border-width: 6px; }
+  .lt-seat { grid-template-columns: 1fr; }
+  .lt-seat__n { grid-row: auto; grid-column: 1; text-align: left; }
+  .lt-dinner__stage { padding: 380px var(--gutter) 24px; }
+  .lt-place { padding: 26px 22px 24px; }
+  .lt-tickets .v-set__price .price { font-size: 46px; }
+  .lt-partners__grid { grid-template-columns: 1fr; }
+  .lt-partner { min-height: 0; padding: 30px 20px; }
+  .lt-partner__name { font-size: 26px; }
+  .lt-q__a { padding-right: 0; }
+  .lt-cta .v-ctaD__in { padding-block: 40px; }
+}
+.lt-venue .loc__body p { display: flex; align-items: flex-start; gap: 10px; }
+.lt-venue .loc__body p .ic { margin-top: 3px; color: var(--accent); }

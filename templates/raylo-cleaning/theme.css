@@ -1,0 +1,38 @@
+/* Bilvo theme — this site's colors and fonts, all in one place. The builder's Style panel edits it. */
+/* gs-labels: {"--gs-c1": "Background 1", "--gs-c2": "Color 2", "--gs-c3": "Text 3", "--gs-c4": "Background 4", "--gs-c5": "Background 5", "--gs-c6": "Button 6", "--gs-c7": "Text 7", "--gs-c8": "Text 8", "--gs-c9": "Border 9", "--gs-c10": "Border 10", "--gs-c11": "Color 11", "--gs-c12": "Color 12", "--gs-c13": "Color 13", "--gs-c14": "Text 14", "--gs-c15": "Color 15", "--gs-c16": "Color 16", "--gs-c17": "Color 17", "--gs-c18": "Color 18", "--gs-c19": "Color 19", "--gs-c20": "Color 20", "--gs-c21": "Background 21", "--gs-c22": "Background 22"} */
+:root {
+  --gs-bg: #f6f3ef;   /* Background */
+  --gs-surface: color-mix(in srgb, var(--gs-text) 5%, var(--gs-bg));   /* Cards and bands */
+  --gs-text: #291d17;   /* Text and headings */
+  --gs-muted: color-mix(in srgb, var(--gs-text) 65%, var(--gs-bg));   /* Secondary text */
+  --gs-border: color-mix(in srgb, var(--gs-text) 14%, var(--gs-bg));   /* Lines and borders */
+  --gs-brand: #291d17;   /* Brand (buttons, links) */
+  --gs-on-brand: #ffffff;   /* Text on brand */
+  --gs-accent: var(--gs-brand);   /* Accent */
+  --gs-dark: #000000;   /* Dark sections */
+  --gs-on-dark: #ffffff;   /* Text on dark */
+  --gs-font-heading: "Stack Sans Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;   /* Headings */
+  --gs-font-body: "Stack Sans Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;   /* Body text */
+  --gs-c1: #ffffff;   /* Background 1 */
+  --gs-c2: #2f5bc9;   /* Color 2 */
+  --gs-c3: #2d6a4f;   /* Text 3 */
+  --gs-c4: #f1ece6;   /* Background 4 */
+  --gs-c5: #e4dfd8;   /* Background 5 */
+  --gs-c6: #3a2b23;   /* Button 6 */
+  --gs-c7: #5e5a56;   /* Text 7 */
+  --gs-c8: #6e6862;   /* Text 8 */
+  --gs-c9: #e6e0d8;   /* Border 9 */
+  --gs-c10: #d6cec4;   /* Border 10 */
+  --gs-c11: #f4823b;   /* Color 11 */
+  --gs-c12: #a84a14;   /* Color 12 */
+  --gs-c13: #fdebdd;   /* Color 13 */
+  --gs-c14: #f5b400;   /* Text 14 */
+  --gs-c15: #1e9e4a;   /* Color 15 */
+  --gs-c16: #d98a00;   /* Color 16 */
+  --gs-c17: #d93025;   /* Color 17 */
+  --gs-c18: #3b6fe0;   /* Color 18 */
+  --gs-c19: #c41e17;   /* Color 19 */
+  --gs-c20: #17803a;   /* Color 20 */
+  --gs-c21: #eaf7f0;   /* Background 21 */
+  --gs-c22: #271408;   /* Background 22 */
+}

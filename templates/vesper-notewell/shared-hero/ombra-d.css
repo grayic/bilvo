@@ -1,0 +1,70 @@
+/* Shared hero ombra-d (split-left/window-on-plate) — Bilvo library. Scoped to .sh-ombra-d. */
+/* Shared hero ombra-d — split-left/window-on-plate. Lifted from ombra/pages/variants.html #hero-d (.v-hd2).
+   A tall rounded photo plate on the left (560 wide, 600 tall) carrying ONE frosted window in its middle (a handover note, an
+   owner select, a post box); the copy on the right with a hairline-topped row of three big numbers under the buttons.
+   The section opens on --sh-sky-1 (falls back to the page colour) fading to --bg. Contract tokens only. */
+.sh-ombra-d { position: relative; isolation: isolate; color: var(--text); font-family: var(--font); }
+.sh-ombra-d .sh-wrap { width: min(var(--container), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.sh-ombra-d .sh-eyebrow { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 4%, transparent); box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-label, var(--font)); font-size: var(--label-size, 13px); letter-spacing: var(--label-tracking, 0); text-transform: var(--label-transform, none); font-weight: var(--label-weight, 500); line-height: 1.2; color: var(--text-2); }
+.sh-ombra-d h1 { margin: 0; font-family: var(--font-display); font-size: var(--display-size, 58px); font-weight: var(--display-weight, 400); line-height: var(--display-lh, 1.12); letter-spacing: max(var(--display-tracking, -.04em), -0.065em); color: var(--text); text-wrap: balance; }
+.sh-ombra-d h1 em { font-style: var(--display-em, normal); }
+.sh-ombra-d .sh-dim { color: var(--muted); }
+.sh-ombra-d .sh-lead { margin: 0; font-size: var(--lead-size, 18px); line-height: 1.55; font-weight: var(--body-weight, 400); letter-spacing: -.01em; color: var(--text-2); text-wrap: pretty; }
+.sh-ombra-d .sh-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+
+/* frosted product window (Ombra mockups.css .mk-win): dark glass + top-left glow + hairline; text is --on-dark on every host */
+.sh-ombra-d .sh-win { position: relative; overflow: hidden; border-radius: var(--r); background: color-mix(in srgb, var(--ink-bg) 86%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-c1) 10.0%, transparent), inset 0 1px 0 color-mix(in srgb, var(--gs-c1) 8.0%, transparent), 0 40px 90px color-mix(in srgb, var(--gs-c2) 55.0%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(120%); backdrop-filter: blur(22px) saturate(120%);
+  color: color-mix(in srgb, var(--on-dark) 80%, transparent); font-family: var(--font); font-size: 13px; line-height: 1.45; letter-spacing: 0; text-align: left; }
+.sh-ombra-d .sh-win::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px at 0 0, color-mix(in srgb, var(--gs-c1) 14.0%, transparent), color-mix(in srgb, var(--gs-c1) 0.0%, transparent)); }
+.sh-ombra-d .sh-win > * { position: relative; }
+.sh-ombra-d .sh-win p { margin: 0; }
+.sh-ombra-d .sh-win svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sh-ombra-d .sh-bar { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-bottom: 1px solid color-mix(in srgb, var(--gs-c1) 10.0%, transparent); color: var(--on-dark); font-weight: 500; }
+.sh-ombra-d .sh-mark { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--on-dark); }
+.sh-ombra-d .sh-mark::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.sh-ombra-d .sh-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--gs-c1) 6.0%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-c1) 10.0%, transparent); color: color-mix(in srgb, var(--on-dark) 80%, transparent); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.sh-ombra-d .sh-bar .sh-pill { margin-left: auto; }
+.sh-ombra-d .sh-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.sh-ombra-d .sh-head { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--on-dark); }
+.sh-ombra-d .sh-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: color-mix(in srgb, var(--on-dark) 64%, transparent); }
+.sh-ombra-d .sh-msg { width: fit-content; max-width: 78%; margin-left: auto !important; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: color-mix(in srgb, var(--gs-c1) 9.0%, transparent); color: var(--on-dark); }
+.sh-ombra-d .sh-src { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-ombra-d .sh-src span { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 8px; background: color-mix(in srgb, var(--gs-c1) 6.0%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-c1) 10.0%, transparent); font-size: 12px; white-space: nowrap; }
+.sh-ombra-d .sh-src b { font-weight: 500; color: color-mix(in srgb, var(--accent) 70%, var(--on-dark)); }
+.sh-ombra-d .sh-act { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--gs-c1) 5.0%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-c1) 10.0%, transparent); }
+.sh-ombra-d .sh-act__ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: color-mix(in srgb, var(--gs-c1) 7.0%, transparent); color: var(--on-dark); }
+.sh-ombra-d .sh-act b { display: block; color: var(--on-dark); font-weight: 500; }
+.sh-ombra-d .sh-press { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: var(--r-pill); background: var(--on-dark); color: var(--ink-bg); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.sh-ombra-d .sh-input { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 8px 8px 14px; border-radius: 12px; background: color-mix(in srgb, var(--gs-c2) 35.0%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-c1) 10.0%, transparent); color: color-mix(in srgb, var(--on-dark) 64%, transparent); }
+.sh-ombra-d .sh-send { display: grid; place-items: center; width: 30px; height: 30px; margin-left: auto; border-radius: 50%; background: var(--on-dark); color: var(--ink-bg); }
+.sh-ombra-d .sh-send svg { width: 14px; height: 14px; stroke-width: 2.2; }
+
+.sh-ombra-d { padding: calc(var(--hero-pad-top, 44px) + 18px) 0 120px; background: linear-gradient(180deg, var(--sh-sky-1, var(--bg)), var(--bg) 70%); }
+.sh-ombra-d .sh-grid { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 460px); justify-content: space-between; align-items: center; gap: 56px; }
+.sh-ombra-d .sh-plate { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 600px; padding: 48px 40px; border-radius: var(--r-hero, var(--r-lg)); background: var(--ink-bg); box-shadow: inset 0 0 0 1px var(--line); }
+.sh-ombra-d .sh-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: var(--sh-focus, 50% 50%); }
+.sh-ombra-d .sh-body { display: grid; gap: 12px; padding: 18px; }
+.sh-ombra-d .sh-note { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--gs-c1) 5.0%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-c1) 10.0%, transparent); }
+.sh-ombra-d .sh-note b { font-weight: 500; color: var(--on-dark); }
+.sh-ombra-d .sh-field { display: grid; gap: 6px; }
+.sh-ombra-d .sh-field__label { font-size: 12px; color: color-mix(in srgb, var(--on-dark) 64%, transparent); }
+.sh-ombra-d .sh-select { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 10px; background: color-mix(in srgb, var(--gs-c2) 30.0%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-c1) 10.0%, transparent); color: var(--on-dark); }
+.sh-ombra-d .sh-select svg { margin-left: auto; color: color-mix(in srgb, var(--on-dark) 64%, transparent); }
+.sh-ombra-d .sh-avatar { overflow: hidden; white-space: nowrap; display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--gs-c1) 10.0%, transparent); font-size: 12px; font-weight: 600; color: var(--on-dark); }
+.sh-ombra-d .sh-copy { display: grid; gap: 26px; justify-items: start; }
+.sh-ombra-d .sh-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 100%; margin-top: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+.sh-ombra-d .sh-stats p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.sh-ombra-d .sh-stats b { display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: 34px; font-weight: 400; line-height: 1; letter-spacing: -.05em; color: var(--text); }
+@media (max-width: 1100px) {
+  .sh-ombra-d .sh-grid { grid-template-columns: 1fr; }
+  .sh-ombra-d .sh-copy { order: -1; }
+}
+@media (max-width: 560px) {
+  .sh-ombra-d { padding-bottom: 72px; }
+  .sh-ombra-d h1 { font-size: var(--display-size-sm, 40px); }
+  .sh-ombra-d .sh-plate { min-height: 0; padding: 24px 16px; }
+  .sh-ombra-d .sh-stats { grid-template-columns: 1fr 1fr; }
+}

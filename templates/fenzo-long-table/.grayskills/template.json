@@ -1,0 +1,2018 @@
+{
+ "id": "fenzo-long-table",
+ "style": "Fenzo",
+ "skill": "fenzo",
+ "variant": "long-table",
+ "name": "Long Table",
+ "kind": [
+  "Restaurant",
+  "Caf\u00e9 & bakery",
+  "Wine bar",
+  "Catering"
+ ],
+ "best_for": [
+  "Restaurants",
+  "Trattorias",
+  "Pizzerias",
+  "Caf\u00e9s & bakeries",
+  "Wine bars",
+  "Caterers"
+ ],
+ "colors": [
+  "#10511D",
+  "#CC4A1A",
+  "#003C45",
+  "#E2DC54"
+ ],
+ "summary": "A warm, photo-led restaurant design: caps classical headings, square terracotta buttons, forest and teal bands, a tilted menu stage, notebook-page reviews, ticket-style events and a reservation form.",
+ "meta": {
+  "title": "Long Table 2027 \u00b7 a conference for independent restaurant owners, Amsterdam, 12\u201313 March",
+  "description": ""
+ },
+ "sections": [
+  "contact",
+  "contact-2",
+  "footer",
+  "hero",
+  "pricing",
+  "section",
+  "section-2",
+  "section-3",
+  "section-4",
+  "section-5",
+  "section-6",
+  "section-7",
+  "services",
+  "team"
+ ],
+ "slots": [
+  {
+   "id": "s1",
+   "section": "hero",
+   "kind": "link",
+   "tag": "a",
+   "words": 3,
+   "text": "Skip to content",
+   "parts": 1
+  },
+  {
+   "id": "s2",
+   "section": "section",
+   "kind": "text",
+   "tag": "p",
+   "words": 12,
+   "text": "Early-bird ends 31 Jan \u00b7 both days for \u20ac295 instead of \u20ac395",
+   "parts": 2
+  },
+  {
+   "id": "s3",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 3,
+   "text": "12\u201313 March 2027",
+   "parts": 1
+  },
+  {
+   "id": "s4",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 3,
+   "text": "Tramremise Oost, Amsterdam",
+   "parts": 1
+  },
+  {
+   "id": "s5",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 2,
+   "text": "Long Table",
+   "parts": 1
+  },
+  {
+   "id": "s6",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Programme",
+   "parts": 1
+  },
+  {
+   "id": "s7",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Speakers",
+   "parts": 1
+  },
+  {
+   "id": "s8",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Workshops",
+   "parts": 1
+  },
+  {
+   "id": "s9",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Tickets",
+   "parts": 1
+  },
+  {
+   "id": "s10",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Venue",
+   "parts": 1
+  },
+  {
+   "id": "s11",
+   "section": "section",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Get tickets",
+   "parts": 1
+  },
+  {
+   "id": "s12",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Programme",
+   "parts": 1
+  },
+  {
+   "id": "s13",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Speakers",
+   "parts": 1
+  },
+  {
+   "id": "s14",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Workshops",
+   "parts": 1
+  },
+  {
+   "id": "s15",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Tickets",
+   "parts": 1
+  },
+  {
+   "id": "s16",
+   "section": "section",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "Venue",
+   "parts": 1
+  },
+  {
+   "id": "s17",
+   "section": "section",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Get tickets",
+   "parts": 1
+  },
+  {
+   "id": "s18",
+   "section": "section-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 10,
+   "text": "12\u201313 March 2027 Amsterdam Oost A converted 1904 tram depot",
+   "parts": 3
+  },
+  {
+   "id": "s19",
+   "section": "section-2",
+   "kind": "heading",
+   "tag": "h1",
+   "words": 6,
+   "text": "Two days at one long table",
+   "parts": 1
+  },
+  {
+   "id": "s20",
+   "section": "section-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 24,
+   "text": "The conference for people who run independent restaurants, caf\u00e9s and bars: 24 talks by owners, eight hands-on workshops and one speakers' dinner for 80.",
+   "parts": 1
+  },
+  {
+   "id": "s21",
+   "section": "section-2",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Get tickets",
+   "parts": 1
+  },
+  {
+   "id": "s22",
+   "section": "section-2",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "See the programme",
+   "parts": 1
+  },
+  {
+   "id": "s23",
+   "section": "section-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Day 1 at a glance",
+   "parts": 1
+  },
+  {
+   "id": "s24",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Fri 12 March",
+   "parts": 1
+  },
+  {
+   "id": "s25",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "08:45",
+   "parts": 1
+  },
+  {
+   "id": "s26",
+   "section": "section-2",
+   "kind": "text",
+   "tag": "span",
+   "words": 4,
+   "text": "Doors, coffee and stroopwafels",
+   "parts": 1
+  },
+  {
+   "id": "s27",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "09:30",
+   "parts": 1
+  },
+  {
+   "id": "s28",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 4,
+   "text": "Ines Vermeulen on margins",
+   "parts": 1
+  },
+  {
+   "id": "s29",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "14:00",
+   "parts": 1
+  },
+  {
+   "id": "s30",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 4,
+   "text": "Four workshops, aprons on",
+   "parts": 1
+  },
+  {
+   "id": "s31",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "19:30",
+   "parts": 1
+  },
+  {
+   "id": "s32",
+   "section": "section-2",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "The speakers' dinner",
+   "parts": 1
+  },
+  {
+   "id": "s33",
+   "section": "section-2",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Full programme",
+   "parts": 1
+  },
+  {
+   "id": "s34",
+   "section": "contact",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 5,
+   "text": "Owners on stage, not consultants",
+   "parts": 1
+  },
+  {
+   "id": "s35",
+   "section": "contact",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Ines Vermeulen",
+   "parts": 1
+  },
+  {
+   "id": "s36",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 9,
+   "text": "Chef-owner, Bistro Lindeboom, Utrecht \u00b7 40 covers, 11 years",
+   "parts": 1
+  },
+  {
+   "id": "s37",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 4,
+   "text": "Margins without cutting corners",
+   "parts": 1
+  },
+  {
+   "id": "s38",
+   "section": "contact",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Kenji Mori",
+   "parts": 1
+  },
+  {
+   "id": "s39",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 9,
+   "text": "Owner, Mori Ramen, Antwerp \u00b7 two bars, 34 staff",
+   "parts": 1
+  },
+  {
+   "id": "s40",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Hiring when nobody is hiring",
+   "parts": 1
+  },
+  {
+   "id": "s41",
+   "section": "contact",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Tom\u00e1s Ortega",
+   "parts": 1
+  },
+  {
+   "id": "s42",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 9,
+   "text": "Founder, Brasa, Rotterdam \u00b7 from one stall to three",
+   "parts": 1
+  },
+  {
+   "id": "s43",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Growing without a second mortgage",
+   "parts": 1
+  },
+  {
+   "id": "s44",
+   "section": "contact",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Amara Okafor",
+   "parts": 1
+  },
+  {
+   "id": "s45",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 8,
+   "text": "Chef-owner, Suya & Sons, Brussels \u00b7 opened 2022",
+   "parts": 1
+  },
+  {
+   "id": "s46",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 4,
+   "text": "Fermenting for the pass",
+   "parts": 1
+  },
+  {
+   "id": "s47",
+   "section": "contact",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Emre Kaya",
+   "parts": 1
+  },
+  {
+   "id": "s48",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 11,
+   "text": "Owner, Ocakba\u015f\u0131 Kaya, The Hague \u00b7 4.7 from 1,900 Google reviews",
+   "parts": 1
+  },
+  {
+   "id": "s49",
+   "section": "contact",
+   "kind": "text",
+   "tag": "p",
+   "words": 6,
+   "text": "Reviews, regulars and the second visit",
+   "parts": 1
+  },
+  {
+   "id": "s50",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 5,
+   "text": "The programme, hour by hour",
+   "parts": 1
+  },
+  {
+   "id": "s51",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 23,
+   "text": "Eight of the 24 sessions. Talks run 30 minutes with 15 for questions, so you are never stuck in a chair for long.",
+   "parts": 1
+  },
+  {
+   "id": "s52",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Day one",
+   "parts": 1
+  },
+  {
+   "id": "s53",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Friday 12 March",
+   "parts": 1
+  },
+  {
+   "id": "s54",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "09:30",
+   "parts": 1
+  },
+  {
+   "id": "s55",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Main hall",
+   "parts": 1
+  },
+  {
+   "id": "s56",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Keynote",
+   "parts": 1
+  },
+  {
+   "id": "s57",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 4,
+   "text": "Margins without cutting corners",
+   "parts": 1
+  },
+  {
+   "id": "s58",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 10,
+   "text": "Ines Vermeulen on raising prices twice without losing a regular",
+   "parts": 1
+  },
+  {
+   "id": "s59",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "11:00",
+   "parts": 1
+  },
+  {
+   "id": "s60",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Main hall",
+   "parts": 1
+  },
+  {
+   "id": "s61",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Panel",
+   "parts": 1
+  },
+  {
+   "id": "s62",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 5,
+   "text": "Hiring when nobody is hiring",
+   "parts": 1
+  },
+  {
+   "id": "s63",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 11,
+   "text": "Kenji Mori and three owners compare pay, rotas and trial shifts",
+   "parts": 1
+  },
+  {
+   "id": "s64",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "14:00",
+   "parts": 1
+  },
+  {
+   "id": "s65",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Workshop hall",
+   "parts": 1
+  },
+  {
+   "id": "s66",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Workshop",
+   "parts": 1
+  },
+  {
+   "id": "s67",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 6,
+   "text": "Costing a menu, dish by dish",
+   "parts": 1
+  },
+  {
+   "id": "s68",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 12,
+   "text": "Bring your own menu. Leave with a gross profit for every plate",
+   "parts": 1
+  },
+  {
+   "id": "s69",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "19:30",
+   "parts": 1
+  },
+  {
+   "id": "s70",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "The long table",
+   "parts": 1
+  },
+  {
+   "id": "s71",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Dinner, 80 seats",
+   "parts": 1
+  },
+  {
+   "id": "s72",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 3,
+   "text": "The speakers' dinner",
+   "parts": 1
+  },
+  {
+   "id": "s73",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 10,
+   "text": "Four courses from four speakers' kitchens, wine from Dutch growers",
+   "parts": 1
+  },
+  {
+   "id": "s74",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 2,
+   "text": "Day two",
+   "parts": 1
+  },
+  {
+   "id": "s75",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Saturday 13 March",
+   "parts": 1
+  },
+  {
+   "id": "s76",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "09:30",
+   "parts": 1
+  },
+  {
+   "id": "s77",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Main hall",
+   "parts": 1
+  },
+  {
+   "id": "s78",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Talk",
+   "parts": 1
+  },
+  {
+   "id": "s79",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 5,
+   "text": "Growing without a second mortgage",
+   "parts": 1
+  },
+  {
+   "id": "s80",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 11,
+   "text": "Tom\u00e1s Ortega on opening stalls two and three from cash flow",
+   "parts": 1
+  },
+  {
+   "id": "s81",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "11:00",
+   "parts": 1
+  },
+  {
+   "id": "s82",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Workshop hall",
+   "parts": 1
+  },
+  {
+   "id": "s83",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Workshop",
+   "parts": 1
+  },
+  {
+   "id": "s84",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 4,
+   "text": "Fermenting for the pass",
+   "parts": 1
+  },
+  {
+   "id": "s85",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 12,
+   "text": "Amara Okafor shows three ferments that cut waste and lift a dish",
+   "parts": 1
+  },
+  {
+   "id": "s86",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "14:00",
+   "parts": 1
+  },
+  {
+   "id": "s87",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Main hall",
+   "parts": 1
+  },
+  {
+   "id": "s88",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Talk",
+   "parts": 1
+  },
+  {
+   "id": "s89",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 6,
+   "text": "Reviews, regulars and the second visit",
+   "parts": 1
+  },
+  {
+   "id": "s90",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 13,
+   "text": "Emre Kaya on the card, the call and the free dessert that works",
+   "parts": 1
+  },
+  {
+   "id": "s91",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "16:30",
+   "parts": 1
+  },
+  {
+   "id": "s92",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Main hall",
+   "parts": 1
+  },
+  {
+   "id": "s93",
+   "section": "services",
+   "kind": "label",
+   "tag": "span",
+   "words": 1,
+   "text": "Closing",
+   "parts": 1
+  },
+  {
+   "id": "s94",
+   "section": "services",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 5,
+   "text": "One thing I would change",
+   "parts": 1
+  },
+  {
+   "id": "s95",
+   "section": "services",
+   "kind": "text",
+   "tag": "p",
+   "words": 12,
+   "text": "Open mic for every owner in the room, then drinks until 19:00",
+   "parts": 1
+  },
+  {
+   "id": "s96",
+   "section": "services",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Get tickets",
+   "parts": 1
+  },
+  {
+   "id": "s97",
+   "section": "services",
+   "kind": "button",
+   "tag": "a",
+   "words": 5,
+   "text": "Email me all 24 sessions",
+   "parts": 1
+  },
+  {
+   "id": "s98",
+   "section": "section-3",
+   "kind": "text",
+   "tag": "p",
+   "words": 2,
+   "text": "Both afternoons",
+   "parts": 1
+  },
+  {
+   "id": "s99",
+   "section": "section-3",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 4,
+   "text": "Aprons on, laptops closed",
+   "parts": 1
+  },
+  {
+   "id": "s100",
+   "section": "section-3",
+   "kind": "text",
+   "tag": "p",
+   "words": 27,
+   "text": "Every ticket includes one workshop seat a day. You cook, cost and taste at long steel counters, in groups small enough to ask about your own place.",
+   "parts": 1
+  },
+  {
+   "id": "s101",
+   "section": "section-3",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 5,
+   "text": "Your menu, costed per plate",
+   "parts": 1
+  },
+  {
+   "id": "s102",
+   "section": "section-3",
+   "kind": "text",
+   "tag": "p",
+   "words": 10,
+   "text": "Friday 14:00 \u00b7 bring your menu and last month's invoices",
+   "parts": 1
+  },
+  {
+   "id": "s103",
+   "section": "section-3",
+   "kind": "label",
+   "tag": "span",
+   "words": 4,
+   "text": "16 seats per table",
+   "parts": 2
+  },
+  {
+   "id": "s104",
+   "section": "section-3",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 5,
+   "text": "Three ferments you can sell",
+   "parts": 1
+  },
+  {
+   "id": "s105",
+   "section": "section-3",
+   "kind": "text",
+   "tag": "p",
+   "words": 12,
+   "text": "Saturday 11:00 \u00b7 koji, lacto and a hot sauce you can sell",
+   "parts": 1
+  },
+  {
+   "id": "s106",
+   "section": "section-3",
+   "kind": "label",
+   "tag": "span",
+   "words": 4,
+   "text": "12 seats runs twice",
+   "parts": 2
+  },
+  {
+   "id": "s107",
+   "section": "section-3",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 5,
+   "text": "A wine list that sells",
+   "parts": 1
+  },
+  {
+   "id": "s108",
+   "section": "section-3",
+   "kind": "text",
+   "tag": "p",
+   "words": 11,
+   "text": "Saturday 14:00 \u00b7 thirty bottles, priced to move, with a sommelier",
+   "parts": 1
+  },
+  {
+   "id": "s109",
+   "section": "section-3",
+   "kind": "label",
+   "tag": "span",
+   "words": 4,
+   "text": "16 seats runs twice",
+   "parts": 2
+  },
+  {
+   "id": "s110",
+   "section": "section-3",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Choose your workshops",
+   "parts": 1
+  },
+  {
+   "id": "s111",
+   "section": "team",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 6,
+   "text": "Dinner with the people on stage",
+   "parts": 1
+  },
+  {
+   "id": "s112",
+   "section": "team",
+   "kind": "text",
+   "tag": "p",
+   "words": 22,
+   "text": "On Friday night we set one 40-metre table down the old tram shed. Speakers sit between guests, never at their own end.",
+   "parts": 1
+  },
+  {
+   "id": "s113",
+   "section": "team",
+   "kind": "text",
+   "tag": "p",
+   "words": 8,
+   "text": "Friday 12 March \u00b7 19:30 \u00b7 80 seats",
+   "parts": 1
+  },
+  {
+   "id": "s114",
+   "section": "team",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 4,
+   "text": "Four courses, four kitchens",
+   "parts": 1
+  },
+  {
+   "id": "s115",
+   "section": "team",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 4,
+   "text": "Smoked eel, beetroot, horseradish",
+   "parts": 1
+  },
+  {
+   "id": "s116",
+   "section": "team",
+   "kind": "text",
+   "tag": "p",
+   "words": 3,
+   "text": "Bistro Lindeboom, Utrecht",
+   "parts": 1
+  },
+  {
+   "id": "s117",
+   "section": "team",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 4,
+   "text": "Mussel broth with tare",
+   "parts": 1
+  },
+  {
+   "id": "s118",
+   "section": "team",
+   "kind": "text",
+   "tag": "p",
+   "words": 3,
+   "text": "Mori Ramen, Antwerp",
+   "parts": 1
+  },
+  {
+   "id": "s119",
+   "section": "team",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 4,
+   "text": "Lamb k\u00f6fte, charred leeks",
+   "parts": 1
+  },
+  {
+   "id": "s120",
+   "section": "team",
+   "kind": "text",
+   "tag": "p",
+   "words": 4,
+   "text": "Ocakba\u015f\u0131 Kaya, The Hague",
+   "parts": 1
+  },
+  {
+   "id": "s121",
+   "section": "team",
+   "kind": "heading",
+   "tag": "h4",
+   "words": 4,
+   "text": "Suya-spiced pear, brown butter",
+   "parts": 1
+  },
+  {
+   "id": "s122",
+   "section": "team",
+   "kind": "text",
+   "tag": "p",
+   "words": 4,
+   "text": "Suya & Sons, Brussels",
+   "parts": 1
+  },
+  {
+   "id": "s123",
+   "section": "team",
+   "kind": "text",
+   "tag": "p",
+   "words": 9,
+   "text": "+ \u20ac150 with Dutch wines added to any ticket",
+   "parts": 3
+  },
+  {
+   "id": "s124",
+   "section": "team",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Add the dinner",
+   "parts": 1
+  },
+  {
+   "id": "s125",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 4,
+   "text": "Tickets for both days",
+   "parts": 1
+  },
+  {
+   "id": "s126",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 20,
+   "text": "Every ticket covers both days, lunch, coffee and the Friday drinks. Bring a second person from your team for \u20ac195.",
+   "parts": 1
+  },
+  {
+   "id": "s127",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 3,
+   "text": "Until 31 January",
+   "parts": 1
+  },
+  {
+   "id": "s128",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 1,
+   "text": "Early-bird",
+   "parts": 1
+  },
+  {
+   "id": "s129",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "All talks on both days",
+   "parts": 1
+  },
+  {
+   "id": "s130",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "One workshop seat a day",
+   "parts": 1
+  },
+  {
+   "id": "s131",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Lunch, coffee and Friday drinks",
+   "parts": 1
+  },
+  {
+   "id": "s132",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "\u20ac295 per person, incl. VAT",
+   "parts": 2
+  },
+  {
+   "id": "s133",
+   "section": "section-4",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Get early-bird",
+   "parts": 1
+  },
+  {
+   "id": "s134",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 3,
+   "text": "From 1 February",
+   "parts": 1
+  },
+  {
+   "id": "s135",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 1,
+   "text": "Standard",
+   "parts": 1
+  },
+  {
+   "id": "s136",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "All talks on both days",
+   "parts": 1
+  },
+  {
+   "id": "s137",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "One workshop seat a day",
+   "parts": 1
+  },
+  {
+   "id": "s138",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Lunch, coffee and Friday drinks",
+   "parts": 1
+  },
+  {
+   "id": "s139",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "\u20ac395 per person, incl. VAT",
+   "parts": 2
+  },
+  {
+   "id": "s140",
+   "section": "section-4",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Get standard",
+   "parts": 1
+  },
+  {
+   "id": "s141",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 3,
+   "text": "80 seats only",
+   "parts": 1
+  },
+  {
+   "id": "s142",
+   "section": "section-4",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 4,
+   "text": "With the speakers' dinner",
+   "parts": 1
+  },
+  {
+   "id": "s143",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 3,
+   "text": "Everything in standard",
+   "parts": 1
+  },
+  {
+   "id": "s144",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 4,
+   "text": "Four-course dinner, Friday 19:30",
+   "parts": 1
+  },
+  {
+   "id": "s145",
+   "section": "section-4",
+   "kind": "list item",
+   "tag": "li",
+   "words": 5,
+   "text": "Dutch wines poured all evening",
+   "parts": 1
+  },
+  {
+   "id": "s146",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "\u20ac545 per person, incl. VAT",
+   "parts": 2
+  },
+  {
+   "id": "s147",
+   "section": "section-4",
+   "kind": "button",
+   "tag": "a",
+   "words": 3,
+   "text": "Get dinner ticket",
+   "parts": 1
+  },
+  {
+   "id": "s148",
+   "section": "section-4",
+   "kind": "text",
+   "tag": "p",
+   "words": 17,
+   "text": "Tickets transfer free to anyone on your team until 1 March. Invoices come in your business name.",
+   "parts": 1
+  },
+  {
+   "id": "s149",
+   "section": "section-5",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 5,
+   "text": "Notes from the 2026 table",
+   "parts": 1
+  },
+  {
+   "id": "s150",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "blockquote",
+   "words": 17,
+   "text": "I came for the costing workshop and went home with a new supplier and two line cooks.",
+   "parts": 1
+  },
+  {
+   "id": "s151",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "figcaption",
+   "words": 4,
+   "text": "Femke Caf\u00e9 owner, Haarlem",
+   "parts": 2
+  },
+  {
+   "id": "s152",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "blockquote",
+   "words": 13,
+   "text": "Nobody pitched software at me for two days. Just owners comparing real numbers.",
+   "parts": 1
+  },
+  {
+   "id": "s153",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "figcaption",
+   "words": 4,
+   "text": "Joost Wine bar, Ghent",
+   "parts": 2
+  },
+  {
+   "id": "s154",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "blockquote",
+   "words": 13,
+   "text": "We rewrote our Sunday menu the week after. Covers were up by Easter.",
+   "parts": 1
+  },
+  {
+   "id": "s155",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "figcaption",
+   "words": 5,
+   "text": "Sara & Mo Bistro, Rotterdam",
+   "parts": 2
+  },
+  {
+   "id": "s156",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "blockquote",
+   "words": 14,
+   "text": "The dinner alone was worth the ticket. I still text half of that table.",
+   "parts": 1
+  },
+  {
+   "id": "s157",
+   "section": "section-5",
+   "kind": "text",
+   "tag": "figcaption",
+   "words": 3,
+   "text": "Lotte Bakery, Leiden",
+   "parts": 2
+  },
+  {
+   "id": "s158",
+   "section": "pricing",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 5,
+   "text": "Partners who feed the room",
+   "parts": 1
+  },
+  {
+   "id": "s159",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 11,
+   "text": "Suppliers our speakers already buy from. No stands, no badge scanning.",
+   "parts": 1
+  },
+  {
+   "id": "s160",
+   "section": "pricing",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Brouwerij Kade",
+   "parts": 1
+  },
+  {
+   "id": "s161",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Beer for the Friday drinks",
+   "parts": 1
+  },
+  {
+   "id": "s162",
+   "section": "pricing",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Noordzee Vis",
+   "parts": 1
+  },
+  {
+   "id": "s163",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Fish for the speakers' dinner",
+   "parts": 1
+  },
+  {
+   "id": "s164",
+   "section": "pricing",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Molen de Valk",
+   "parts": 1
+  },
+  {
+   "id": "s165",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Flour for the workshop bread",
+   "parts": 1
+  },
+  {
+   "id": "s166",
+   "section": "pricing",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Branderij 31",
+   "parts": 1
+  },
+  {
+   "id": "s167",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "Coffee from 08:45 both days",
+   "parts": 1
+  },
+  {
+   "id": "s168",
+   "section": "pricing",
+   "kind": "label",
+   "tag": "span",
+   "words": 2,
+   "text": "Kassa Kompas",
+   "parts": 1
+  },
+  {
+   "id": "s169",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 6,
+   "text": "Till data for the costing workshop",
+   "parts": 1
+  },
+  {
+   "id": "s170",
+   "section": "pricing",
+   "kind": "label",
+   "tag": "span",
+   "words": 3,
+   "text": "Linnen & Co",
+   "parts": 1
+  },
+  {
+   "id": "s171",
+   "section": "pricing",
+   "kind": "text",
+   "tag": "p",
+   "words": 5,
+   "text": "The 40 metres of tablecloth",
+   "parts": 1
+  },
+  {
+   "id": "s172",
+   "section": "section-6",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 7,
+   "text": "A 1904 tram depot in Amsterdam Oost",
+   "parts": 1
+  },
+  {
+   "id": "s173",
+   "section": "section-6",
+   "kind": "text",
+   "tag": "p",
+   "words": 23,
+   "text": "Trams were repaired here for eighty years. The rails are still in the floor, and the shed holds 400 people at long tables.",
+   "parts": 1
+  },
+  {
+   "id": "s174",
+   "section": "section-6",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 6,
+   "text": "Tramremise Oost Remiseplein 4, 1093 Amsterdam",
+   "parts": 2
+  },
+  {
+   "id": "s175",
+   "section": "section-6",
+   "kind": "text",
+   "tag": "p",
+   "words": 7,
+   "text": "Step-free, cloakroom and bike racks for 300",
+   "parts": 1
+  },
+  {
+   "id": "s176",
+   "section": "section-6",
+   "kind": "link",
+   "tag": "a",
+   "words": 3,
+   "text": "Open in maps",
+   "parts": 1
+  },
+  {
+   "id": "s177",
+   "section": "section-6",
+   "kind": "link",
+   "tag": "a",
+   "words": 1,
+   "text": "hallo@longtable.nl",
+   "parts": 1
+  },
+  {
+   "id": "s178",
+   "section": "section-6",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 5,
+   "text": "Getting there and staying over",
+   "parts": 2
+  },
+  {
+   "id": "s179",
+   "section": "section-6",
+   "kind": "text",
+   "tag": "p",
+   "words": 10,
+   "text": "Tram 3 or 14 to Remiseplein, two minutes on foot",
+   "parts": 1
+  },
+  {
+   "id": "s180",
+   "section": "section-6",
+   "kind": "text",
+   "tag": "p",
+   "words": 7,
+   "text": "Schiphol 25 minutes by train via Amstel",
+   "parts": 1
+  },
+  {
+   "id": "s181",
+   "section": "section-6",
+   "kind": "text",
+   "tag": "p",
+   "words": 8,
+   "text": "Hotel Ooster, \u20ac129 a night with code TABLE27",
+   "parts": 1
+  },
+  {
+   "id": "s182",
+   "section": "section-6",
+   "kind": "button",
+   "tag": "a",
+   "words": 2,
+   "text": "Get tickets",
+   "parts": 1
+  },
+  {
+   "id": "s183",
+   "section": "contact-2",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 3,
+   "text": "Before you book",
+   "parts": 1
+  },
+  {
+   "id": "s184",
+   "section": "contact-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 16,
+   "text": "Still deciding? Write to Marit, who runs the tickets desk. She answers within a working day.",
+   "parts": 1
+  },
+  {
+   "id": "s185",
+   "section": "contact-2",
+   "kind": "button",
+   "tag": "a",
+   "words": 4,
+   "text": "Email the tickets desk",
+   "parts": 1
+  },
+  {
+   "id": "s186",
+   "section": "contact-2",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 7,
+   "text": "Can I bring someone from my team?",
+   "parts": 1
+  },
+  {
+   "id": "s187",
+   "section": "contact-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 25,
+   "text": "Yes. A second person from the same business pays \u20ac195, booked together with your own ticket. They get every talk, lunch and a workshop seat.",
+   "parts": 1
+  },
+  {
+   "id": "s188",
+   "section": "contact-2",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 4,
+   "text": "Is everything in English?",
+   "parts": 1
+  },
+  {
+   "id": "s189",
+   "section": "contact-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 22,
+   "text": "All talks are in English. Two of the Saturday workshops also run in Dutch; pick the language when you choose your seat.",
+   "parts": 1
+  },
+  {
+   "id": "s190",
+   "section": "contact-2",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 7,
+   "text": "What if I can't come after all?",
+   "parts": 1
+  },
+  {
+   "id": "s191",
+   "section": "contact-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 25,
+   "text": "Pass your ticket to anyone on your team for free until 1 March. After that we refund half the price, up to a week before.",
+   "parts": 1
+  },
+  {
+   "id": "s192",
+   "section": "contact-2",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 4,
+   "text": "Which meals are included?",
+   "parts": 1
+  },
+  {
+   "id": "s193",
+   "section": "contact-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 24,
+   "text": "Lunch, coffee and the Friday drinks come with every ticket, cooked by this year's partner kitchens. The speakers' dinner is booked on its own.",
+   "parts": 1
+  },
+  {
+   "id": "s194",
+   "section": "contact-2",
+   "kind": "heading",
+   "tag": "h3",
+   "words": 4,
+   "text": "Is the depot accessible?",
+   "parts": 1
+  },
+  {
+   "id": "s195",
+   "section": "contact-2",
+   "kind": "text",
+   "tag": "p",
+   "words": 17,
+   "text": "Step-free throughout, with a lift to the balcony, a quiet room and accessible toilets on both floors.",
+   "parts": 1
+  },
+  {
+   "id": "s196",
+   "section": "section-7",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 4,
+   "text": "Early-bird ends 31 January",
+   "parts": 1
+  },
+  {
+   "id": "s197",
+   "section": "section-7",
+   "kind": "button",
+   "tag": "a",
+   "words": 4,
+   "text": "Get tickets for \u20ac295",
+   "parts": 1
+  },
+  {
+   "id": "s198",
+   "section": "footer",
+   "kind": "text",
+   "tag": "p",
+   "words": 14,
+   "text": "A two-day conference for independent restaurant and hospitality owners, run by owners. Second edition.",
+   "parts": 1
+  },
+  {
+   "id": "s199",
+   "section": "footer",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 1,
+   "text": "Conference",
+   "parts": 1
+  },
+  {
+   "id": "s200",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 1,
+   "text": "Programme",
+   "parts": 1
+  },
+  {
+   "id": "s201",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 1,
+   "text": "Speakers",
+   "parts": 1
+  },
+  {
+   "id": "s202",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 1,
+   "text": "Workshops",
+   "parts": 1
+  },
+  {
+   "id": "s203",
+   "section": "footer",
+   "kind": "list item",
+   "tag": "li",
+   "words": 1,
+   "text": "Tickets",
+   "parts": 1
+  },
+  {
+   "id": "s204",
+   "section": "footer",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 1,
+   "text": "Venue",
+   "parts": 1
+  },
+  {
+   "id": "s205",
+   "section": "footer",
+   "kind": "text",
+   "tag": "p",
+   "words": 6,
+   "text": "Tramremise Oost Remiseplein 4 1093 Amsterdam",
+   "parts": 3
+  },
+  {
+   "id": "s206",
+   "section": "footer",
+   "kind": "heading",
+   "tag": "h2",
+   "words": 1,
+   "text": "Contact",
+   "parts": 1
+  },
+  {
+   "id": "s207",
+   "section": "footer",
+   "kind": "text",
+   "tag": "p",
+   "words": 7,
+   "text": "hallo@longtable.nl +31 20 716 42 90 Instagram",
+   "parts": 3
+  },
+  {
+   "id": "s208",
+   "section": "footer",
+   "kind": "text",
+   "tag": "span",
+   "words": 9,
+   "text": "\u00a9 Long Table Conference B.V., 2026 \u00b7 KvK 92417708",
+   "parts": 1
+  },
+  {
+   "id": "s209",
+   "section": "footer",
+   "kind": "link",
+   "tag": "a",
+   "words": 6,
+   "text": "Want to speak in 2028? speakers@longtable.nl",
+   "parts": 1
+  }
+ ],
+ "images": [
+  {
+   "id": "p1",
+   "section": "section-2",
+   "alt": "A speaker in a white T-shirt talks from a lit stage to a packed room",
+   "src": "assets/photos/stage-speaker.webp"
+  },
+  {
+   "id": "p2",
+   "section": "section-2",
+   "alt": "A long industrial hall with rows of guests at tables facing the stage",
+   "src": "assets/photos/stage-hall.webp"
+  },
+  {
+   "id": "p3",
+   "section": "section-2",
+   "alt": "A guest raises a glass of sparkling wine under string lights",
+   "src": "assets/photos/dinner-toast.webp"
+  },
+  {
+   "id": "p4",
+   "section": "contact",
+   "alt": "Ines Vermeulen in chef's whites, smiling, holding a frying pan and tongs",
+   "src": "assets/photos/speaker-ines.webp"
+  },
+  {
+   "id": "p5",
+   "section": "contact",
+   "alt": "Kenji Mori in a white jacket and grey apron, arms crossed",
+   "src": "assets/photos/speaker-kenji.webp"
+  },
+  {
+   "id": "p6",
+   "section": "contact",
+   "alt": "Tom\u00e1s Ortega in a green apron carries a plate across his market stall",
+   "src": "assets/photos/speaker-tomas.webp"
+  },
+  {
+   "id": "p7",
+   "section": "contact",
+   "alt": "Amara Okafor in chef's whites and a headwrap at the pass",
+   "src": "assets/photos/speaker-amara.webp"
+  },
+  {
+   "id": "p8",
+   "section": "contact",
+   "alt": "Emre Kaya in a blue apron, smiling in his restaurant",
+   "src": "assets/photos/speaker-emre.webp"
+  },
+  {
+   "id": "p9",
+   "section": "section-3",
+   "alt": "Four owners cook peppers and onions together at a steel workshop counter",
+   "src": "assets/photos/workshop-pans.webp"
+  },
+  {
+   "id": "p10",
+   "section": "section-3",
+   "alt": "Two cooks season a bowl of greens beside a bowl of lemons",
+   "src": "assets/photos/workshop-herbs.webp"
+  },
+  {
+   "id": "p11",
+   "section": "team",
+   "alt": "Red wine is poured along a long dinner table laid with flowers and glasses",
+   "src": "assets/photos/dinner-pour.webp"
+  },
+  {
+   "id": "p12",
+   "section": "section-6",
+   "alt": "The depot floor seen from the balcony, full of guests between iron columns",
+   "src": "assets/photos/venue-hall.webp"
+  },
+  {
+   "id": "p13",
+   "section": "section-6",
+   "alt": "Guests talk over drinks by tall windows and a brick wall",
+   "src": "assets/photos/venue-mingle.webp"
+  },
+  {
+   "id": "p14",
+   "section": "section-6",
+   "alt": "Owners in a lively conversation with glasses in hand during the break",
+   "src": "assets/photos/venue-talk.webp"
+  }
+ ],
+ "version": 1
+}

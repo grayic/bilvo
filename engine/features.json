@@ -1,0 +1,494 @@
+{
+ "_about": "Bilvo built-in features: ONE list for every AI that builds on Bilvo (the builder's own AI and outside AIs over the Bilvo MCP). gsfeatures.py makes the builder AI's rules, the MCP connect note, the on-demand guide and the reinvented-feature checker from it. Change a feature → bump version and add a changelog line (tests/test_gsfeatures.py refuses otherwise).",
+ "version": 13,
+ "changelog": [
+  {
+   "v": 8,
+   "date": "2026-11-19",
+   "text": "Motion: \"When the page is scrolled\" (fx.stuck: fill bg + o, blur, line bd, shadow sh — a header turns solid and frosted once the visitor scrolls) and smooth wheel scrolling for the whole site (site_motion smooth: true). site_motion keeps the keys you leave out."
+  },
+  {
+   "v": 1,
+   "date": "2026-11-14",
+   "text": "First list: forms, multi-step forms, FAQ, slider, item ticker, curved ticker, video, popup, cookie banner, menus, CMS lists + filters + connected collections, languages, effects, interactions, components, theme colours/fonts/text styles, size styles."
+  },
+  {
+   "v": 2,
+   "date": "2026-11-14",
+   "ids": [
+    "switch",
+    "tabs"
+   ],
+   "text": "New ready blocks: Monthly/Yearly price switch and tabs (block \"switch\" / \"tabs\"; set_variants for the prices). Never build them with show/hide clicks."
+  },
+  {
+   "v": 3,
+   "date": "2026-11-15",
+   "ids": [
+    "embed"
+   ],
+   "text": "New ready block: Embed code (block \"embed\") — custom HTML/CSS/JS in a sealed frame that plays in the builder, Preview and the live site. Use it for live demos, animations and widget snippets; never paste <script> into a page."
+  },
+  {
+   "v": 4,
+   "date": "2026-11-15",
+   "ids": [
+    "embed"
+   ],
+   "text": "Embed code: over the MCP it needs the connection's Custom code switch; invited editors can't add or change its code; popups it opens stay sealed."
+  },
+  {
+   "v": 5,
+   "date": "2026-11-15",
+   "ids": [],
+   "rules": [
+    "panel"
+   ],
+   "text": "New rule for every AI: set every style (sizes, spacing, colours, shadows, corners, borders, fonts) with the builder's own settings (op style / the site's CSS + tokens) so the owner can change it in the Design panel — never style=\"\" attributes or extra wrapper divs only to cap a width (a typed max-width stopped Fill in the Mailzo changelog). Hard-code only what no setting can do."
+  },
+  {
+   "v": 6,
+   "date": "2026-11-16",
+   "ids": [
+    "effects"
+   ],
+   "text": "Motion panel: new appear effects (reveal, curtain, flip, pop, zoom out), strength + exact start look, item order, scroll paths (start/middle/end) and ranges, scenes on sections (fly through, side-scroll gallery, zoom into photo, card stack), follows-the-mouse, text line by line, phones softer, and the whole site's motion feel + page change (op site_motion)."
+  },
+  {
+   "v": 7,
+   "date": "2026-11-16",
+   "ids": [
+    "components"
+   ],
+   "text": "Components now have one main and copies (header, footer and CTA band too). A change on a copy stays on that copy (its own words, photos, links, styles — kept through later main edits); to change every copy edit parts/<name>.html or the copy marked data-gs-main. Never add, remove or move layers inside a copy. New: properties (data-gs-prop, fields on every copy) and variants (data-gs-variant on a copy)."
+  },
+  {
+   "v": 9,
+   "date": "2026-11-22",
+   "ids": [
+    "pictures"
+   ],
+   "text": "New: a picture's focus point (set_image focus \"X% Y%\" or top-left … bottom-right, per device) for <img> and background pictures, and descriptions for background pictures (set_image {ref: <box>, alt}); the builder has a 9-point Focus grid and an Alt field for background pictures."
+  },
+  {
+   "v": 10,
+   "date": "2026-11-22",
+   "ids": [
+    "autotext"
+   ],
+   "text": "New: Auto text sizes on tablet and phone (on for new sites, a switch in Styles for older ones): a font size set in the builder shrinks by itself on smaller devices; set a tablet or phone size only to override it. element_edit {op: devices, auto_text: true|false} switches it."
+  },
+  {
+   "v": 11,
+   "date": "2026-11-22",
+   "ids": [
+    "booking",
+    "embed"
+   ],
+   "text": "New: a Booking calendar block (block \"booking\", config {url: a Cal.com or Calendly booking link, height, theme}). Use it for any booking calendar; Cal.com does not work inside Embed code."
+  },
+  {
+   "v": 12,
+   "date": "2026-11-22",
+   "ids": [
+    "booking"
+   ],
+   "text": "Booking calendar: it shows on the published site only; the builder and Preview show a card (Preview is sealed, booking sites can't run there)."
+  },
+  {
+   "v": 13,
+   "date": "2026-12-02",
+   "ids": [
+    "filters",
+    "cms"
+   ],
+   "text": "New ready block: Filters for a CMS list (block \"filters\") — search, drop-downs with their own search, choice buttons, sort (Newest / Popular / A–Z), a live count and Clear, working on the live site. Never fake list filters with show/hide clicks or one list per category."
+  }
+ ],
+ "features": [
+  {
+   "id": "switch",
+   "name": "Price switch (Monthly / Yearly)",
+   "since": 2,
+   "need": "a Monthly/Yearly (or any 2-4 state) toggle that changes prices or words",
+   "words": "switch|toggle|monthly|yearly|annual\\w*|billing|billed|per year|per month|pricing|prices?|plans?",
+   "builder": "node /opt/gsws/gsswitch.js switch '{\"options\":[{\"id\":\"monthly\",\"label\":\"Monthly\"},{\"id\":\"yearly\",\"label\":\"Yearly\",\"badge\":\"Save 20%\"}],\"start\":\"yearly\"}' prints the switch: paste it above the prices. Every text that changes keeps all its values on itself: <span data-monthly=\"$12\" data-yearly=\"$9\">$9</span> (its text = the start state's value; links data-yearly-href, pictures data-yearly-src). Then node /opt/gsws/gsswitch.js css <page>.html. ONE price card per plan, never a second hidden copy per state.",
+   "mcp": "element_edit: {op:\"insert\", ref:<above the prices>, where:\"before\", kind:\"block\", block:\"switch\", config:{options:[{id:\"monthly\",label:\"Monthly\"},{id:\"yearly\",label:\"Yearly\",badge:\"Save 20%\"}], start:\"yearly\"}}. Then for EVERY text that changes (each price, \"billed yearly\" note): {op:\"set_variants\", ref, values:{monthly:\"$12\", yearly:\"$9\"}} on the element that holds just those words (a span). Keep ONE price card per plan. The owner then edits each state with the builder's Monthly/Yearly picker.",
+   "signs": [
+    "two buttons whose clicks show one set of price blocks and hide another",
+    "the same price card built twice (one per state) with one copy hidden",
+    "a second copy of the switch itself, hidden, to fake the 'on' look",
+    "a radio / checkbox CSS trick or own script swapping prices"
+   ],
+   "check": "switch",
+   "doc": [
+    "BLOCKS.md",
+    "## Price switch and tabs"
+   ]
+  },
+  {
+   "id": "tabs",
+   "name": "Tabs",
+   "since": 2,
+   "need": "tabs: buttons that each show their own panel of content (features by audience, steps, before/after)",
+   "words": "tabs?|tabbed|segmented|switch between",
+   "builder": "node /opt/gsws/gsswitch.js tabs '{\"tabs\":[{\"label\":\"Design\",\"title\":\"…\",\"text\":\"…\",\"src\":\"images/x.webp\",\"alt\":\"…\"}],\"look\":\"pills\"}' prints the tab set (look pills | line); then node /opt/gsws/gsswitch.js css <page>.html. Your own panel content: keep the marks (role=tablist / tab / tabpanel, aria-controls, hidden on closed panels).",
+   "mcp": "element_edit: {op:\"insert\", ref, where, kind:\"block\", block:\"tabs\", config:{tabs:[{label, title, text, src, alt, button, href}], start:0, look:\"pills\"|\"line\"}}. To change it later: block_set with the whole config, or edit the panel's own elements (page_tree shows every panel). The owner switches tabs in the builder to edit each panel.",
+   "signs": [
+    "buttons whose clicks show one panel and hide the others (show/hide interactions)",
+    "panels hidden only with a class or display:none",
+    "an own tab script"
+   ],
+   "check": "tabs",
+   "doc": [
+    "BLOCKS.md",
+    "## Price switch and tabs"
+   ]
+  },
+  {
+   "id": "form",
+   "name": "Forms",
+   "since": 1,
+   "need": "any contact / sign-up / newsletter / quote / booking / waitlist form",
+   "words": "forms?|contact|sign.?up|newsletter|subscribe|quote|booking|book a|enquir\\w*|inquir\\w*|waitlist|get in touch|rsvp",
+   "builder": "\"## Forms\" in /opt/gsws/FORMS.md (node /opt/gsws/gsform.js).",
+   "mcp": "element_edit insert kind:\"block\", block:\"form\" (config: name, fields [{label,name,type,required}], button, success…); where its messages go: form_destination.",
+   "signs": [
+    "a <form> without data-gs-form=\"bilvo\"",
+    "a Formspree / Typeform / Google Forms / Mailchimp embed or action"
+   ],
+   "check": "form",
+   "doc": [
+    "FORMS.md",
+    "## Forms"
+   ]
+  },
+  {
+   "id": "form2",
+   "name": "Multi-step form",
+   "since": 1,
+   "need": "a longer form split into steps with a progress bar (quotes, bookings, applications)",
+   "words": "multi.?step|steps? form|wizard|questionnaire|application form",
+   "builder": "\"## Forms\" in /opt/gsws/FORMS.md (steps).",
+   "mcp": "element_edit insert kind:\"block\", block:\"form2\" (config.steps [{title, fields}]).",
+   "signs": [
+    "several forms or fieldsets shown one by one with an own script"
+   ],
+   "check": "form",
+   "doc": [
+    "FORMS.md",
+    "## Forms"
+   ]
+  },
+  {
+   "id": "faq",
+   "name": "FAQ / accordion",
+   "since": 1,
+   "need": "questions that open to show their answers (FAQ, accordion)",
+   "words": "faqs?|questions?|accordion",
+   "builder": "\"## FAQ\" in /opt/gsws/BLOCKS.md (node /opt/gsws/gsfaq.js).",
+   "mcp": "element_edit insert kind:\"block\", block:\"faq\" (or \"faq2\": 2 columns, cards), config {items:[{q,a}], one, first, icon plus|chevron|none, cols, look lines|cards}.",
+   "signs": [
+    "question rows whose clicks show/hide answers",
+    "an own accordion script",
+    "<details> rows outside the FAQ block"
+   ],
+   "check": "faq",
+   "doc": [
+    "BLOCKS.md",
+    "## FAQ"
+   ]
+  },
+  {
+   "id": "slider",
+   "name": "Slider / carousel",
+   "since": 1,
+   "need": "a carousel, slideshow or any row that pages sideways (photos, cards, reviews, hero slides)",
+   "words": "slider|carousel|slideshow|swipe|gallery|testimonials?",
+   "builder": "\"## Sliders\" in /opt/gsws/BLOCKS.md (node /opt/gsws/gsslider.js).",
+   "mcp": "element_edit insert kind:\"block\", block:\"sl-images\" | \"sl-cards\" | \"sl-reviews\" | \"sl-hero\", config {slides:[…], per, perTablet, perPhone, arrows, dots, loop, auto}.",
+   "signs": [
+    "Swiper / Slick / Splide / Glide / Owl",
+    "a scrolling row with own prev/next arrows"
+   ],
+   "check": "slider",
+   "doc": [
+    "BLOCKS.md",
+    "## Sliders"
+   ]
+  },
+  {
+   "id": "ticker",
+   "name": "Item ticker (logo / photo / card / word band)",
+   "since": 1,
+   "need": "a band of logos, photos, cards or phrases that keeps scrolling",
+   "words": "ticker|marquee|logos?|scrolling|band|clients",
+   "builder": "\"## Item tickers\" in /opt/gsws/BLOCKS.md (node /opt/gsws/gsticker.js). Words on a curve: the smart ticker (gsblocks.js ticker).",
+   "mcp": "element_edit insert kind:\"block\", block:\"mq-logos\" | \"mq-images\" | \"mq-cards\" | \"mq-words\" (curved words: \"ticker\"), config {items, dir, speed, gap…}.",
+   "signs": [
+    "<marquee>",
+    "an own @keyframes that slides a row of logos or words"
+   ],
+   "check": "ticker",
+   "doc": [
+    "BLOCKS.md",
+    "## Item tickers"
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Video",
+   "since": 1,
+   "need": "any video: an uploaded clip, YouTube, Vimeo, a background video",
+   "words": "videos?|youtube|vimeo|clip|reel",
+   "builder": "\"## Videos\" in /opt/gsws/BLOCKS.md (node /opt/gsws/gsvideo.js).",
+   "mcp": "element_edit insert kind:\"block\", block:\"video\", config {url (YouTube/Vimeo or videos/….mp4 from media_upload), poster, ratio, autoplay, muted, loop}.",
+   "signs": [
+    "a hand-written <video>",
+    "a YouTube / Vimeo <iframe>"
+   ],
+   "check": "video",
+   "doc": [
+    "BLOCKS.md",
+    "## Videos"
+   ]
+  },
+  {
+   "id": "popup",
+   "name": "Popup / modal",
+   "since": 1,
+   "need": "a box over the page: a video, an offer, a sign-up, a lightbox",
+   "words": "popups?|pop-ups?|modal|lightbox|overlay",
+   "builder": "\"## Popups\" in /opt/gsws/BLOCKS.md (node /opt/gsws/gspopup.js).",
+   "mcp": "element_edit insert kind:\"block\", block:\"pop\" (or \"pop-video\"), then set_link {ref:<the button>, popup:<its name>}.",
+   "signs": [
+    "a fixed full-screen box shown by a click (show/hide or overlay interactions)",
+    "<dialog>",
+    "an own modal script"
+   ],
+   "check": "popup",
+   "doc": [
+    "BLOCKS.md",
+    "## Popups"
+   ]
+  },
+  {
+   "id": "cookies",
+   "name": "Cookie banner",
+   "since": 1,
+   "need": "a cookie / GDPR consent banner, or tracking code (Analytics, Pixel) that must wait for consent",
+   "words": "cookies?|gdpr|consent|analytics|pixel|tracking",
+   "builder": "\"## Cookie banner\" in /opt/gsws/BLOCKS.md (python3 /opt/gsws/gscookies.py).",
+   "mcp": "site_settings op set with cookies {on, shape, theme, title, text…}; tracking code as snippets (custom code) with consent.",
+   "signs": [
+    "a cookie notice written into a page",
+    "Cookiebot / OneTrust / CookieYes scripts",
+    "tracking code pasted into a page"
+   ],
+   "check": "cookies",
+   "doc": [
+    "BLOCKS.md",
+    "## Cookie banner"
+   ]
+  },
+  {
+   "id": "embed",
+   "name": "Embed code (custom HTML / CSS / JS)",
+   "since": 3,
+   "need": "a live demo, a widget's embed code or any custom HTML/CSS/JS that must run on the page",
+   "words": "embed\\w*|snippet|widget|iframe|custom code|html code|javascript|js|script|animation|animated demo|live demo|interactive demo",
+   "builder": "node /opt/gsws/gsembed.js embed '{\"code\":\"<div>…</div><style>…</style><script>…</script>\",\"height\":\"auto\",\"h\":420,\"lazy\":false}' prints the block: paste it where it goes, then node /opt/gsws/gsembed.js css <page>.html. The code runs in a sealed frame (builder, Preview and live). Never write <script> or a raw <iframe> into a page; never edit data-code by hand. Only the site owner adds or changes embed code (an invited editor can't).",
+   "mcp": "element_edit: {op:\"insert\", ref, where:\"inside\"|\"after\"…, kind:\"block\", block:\"embed\", config:{code:\"<div>…</div><style>…</style><script>…</script>\", height:\"auto\"|\"fixed\"|\"ratio\", h:420, ratio:\"16/9\", transparent:true, lazy:true, title:\"What it shows\"}}; change it with {op:\"block_set\", ref, block:\"embed\", config:{…all settings…}}. Up to 150 kB of code. Needs this connection's \"Custom code\" switch on (Bilvo → Settings → MCP), like site_settings snippets; without it, new embed code is refused whatever op carries it. It plays in the builder, Preview and the live site, sealed from the page, the account and the builder. Pages themselves never run scripts.",
+   "signs": [
+    "a <script> or inline JS written into the page body",
+    "a raw <iframe srcdoc> or data: iframe holding code",
+    "animation code pasted into Site settings → Custom code only to show one block"
+   ],
+   "check": null,
+   "doc": [
+    "BLOCKS.md",
+    "## Embed code"
+   ]
+  },
+  {
+   "id": "booking",
+   "name": "Booking calendar",
+   "since": 11,
+   "need": "a Cal.com / Calendly booking calendar",
+   "words": "booking calendar|book(?:ing)? a (?:call|demo|meeting)|appointments?|schedul\\w*|calendly|cal\\.com|time ?slots?",
+   "builder": "\"## Booking calendar\" in /opt/gsws/BLOCKS.md (node /opt/gsws/gsbooking.js booking '{\"url\":\"https://cal.com/name/15min\",\"height\":640,\"theme\":\"dark\"}', then node /opt/gsws/gsbooking.js css <page>.html).",
+   "mcp": "element_edit insert kind:\"block\", block:\"booking\", config {url (a Cal.com or Calendly booking page link), height (px, 320-1400), theme auto|light|dark (Cal.com), title, radius}; change it with block_set. It shows on the published site (the builder and Preview show a card).",
+   "signs": [
+    "a Cal.com / Calendly <iframe> or embed script",
+    "a Cal.com or Calendly embed snippet inside Embed code (it can't run there: Cal.com shows Error 500)"
+   ],
+   "check": null,
+   "doc": [
+    "BLOCKS.md",
+    "## Booking calendar"
+   ]
+  },
+  {
+   "id": "menu",
+   "name": "Menus and dropdowns",
+   "since": 1,
+   "need": "the header menu, dropdown menus, footer link lists",
+   "words": "menus?|nav\\w*|dropdowns?|header links|footer links",
+   "builder": "Menus live in the shared header part; the owner edits them in the Menu panel. Change links with python3 /opt/gsws/gsmenu.py (read / write), never a second hand-made nav.",
+   "mcp": "menu_get / menu_set (items with children for dropdowns).",
+   "signs": [
+    "an own dropdown script",
+    "a second nav copied into one page"
+   ],
+   "check": null
+  },
+  {
+   "id": "cms",
+   "name": "CMS lists, filters and connected collections",
+   "since": 1,
+   "need": "anything repeated the owner adds to: posts, team, reviews, services, projects, jobs, tags",
+   "words": "blog|posts?|articles?|team|reviews?|testimonials?|services|projects?|portfolio|case stud\\w*|jobs?|events?|products?|categor\\w*|tags?|filter\\w*|collections?|cms",
+   "builder": "\"## Dynamic content goes in the Bilvo CMS\" in AGENTS.md (cms/schema.json + data-gs-collection; filters data-gs-filter; reference fields \"ref\").",
+   "mcp": "cms_collection (fields, reference fields), cms_items, then cms_bind make_list / bind_field / show_if; sort and filters: cms_bind list_settings.",
+   "signs": [
+    "3+ hard-coded cards of the same kind"
+   ],
+   "check": "existing:gscms.repeats"
+  },
+  {
+   "id": "filters",
+   "name": "Filters, search and sort for a CMS list",
+   "since": 13,
+   "need": "visitors search, filter or sort a CMS list",
+   "words": "filter\\w*|sort\\w*|search\\w*|categor\\w*|narrow|newest|popular|a-z|marketplace|catalog\\w*|directory|browse",
+   "builder": "node /opt/gsws/gsfilter.js filters '{\"search\":\"Search templates\",\"groups\":[{\"field\":\"category\",\"label\":\"Category\",\"look\":\"menu\",\"find\":\"Find a category\",\"options\":[\"Business\",\"Shop\"]},{\"field\":\"pages\",\"label\":\"Pages\",\"look\":\"select\",\"all\":\"Any\",\"options\":[{\"label\":\"One page\",\"value\":\"1\"},{\"label\":\"Several pages\",\"value\":\">1\"}]}],\"sort\":[{\"label\":\"Newest\",\"by\":\"added:desc\"},{\"label\":\"A–Z\",\"by\":\"title:asc\"}],\"noun\":\"templates\"}' prints the bar: paste it in the same section as the CMS list (above it), or give \"for\": the list's id. Then node /opt/gsws/gsfilter.js css <page>.html. field = a CMS field name (lowercase); a value \">1\" / \"<3\" compares numbers; sort by = \"<field>:asc|desc\". look: menu (drop-down with its own search, counts), select (plain drop-down) or pills (buttons; multi:true lets several be on). Items get their values on publish; nothing else to write.",
+   "mcp": "element_edit: {op:\"insert\", ref:<the CMS list or above it>, where:\"before\", kind:\"block\", block:\"filters\", config:{search:\"Search templates\", groups:[{field:\"category\", label:\"Category\", look:\"menu\", find:\"Find a category\", options:[\"Business\",\"Shop\"]}, {field:\"pages\", label:\"Pages\", look:\"select\", all:\"Any\", options:[{label:\"One page\",value:\"1\"},{label:\"Several pages\",value:\">1\"}]}], sort:[{label:\"Newest\",by:\"added:desc\"},{label:\"Most popular\",by:\"popularity:desc\"},{label:\"A–Z\",by:\"title:asc\"}], noun:\"templates\", none:\"Nothing matches.\", clear:\"Clear filters\"}}. Put it in the SAME section as the list (or config.for = the list's id). field = the CMS field's name; option value = the field's value (\">1\" compares numbers); sort by \"<field>:asc|desc\". Works on Preview and the live site, not inside the builder (every item stays editable there).",
+   "signs": [
+    "one CMS list per category with buttons that show one list and hide the others",
+    "category buttons with show/hide clicks on cards",
+    "an own search / filter script on a list"
+   ],
+   "doc": [
+    "BLOCKS.md",
+    "## Filters for a CMS list"
+   ]
+  },
+  {
+   "id": "languages",
+   "name": "Other languages",
+   "since": 1,
+   "need": "the site in another language (French, German…) or a language switcher",
+   "words": "languages?|translat\\w*|french|german|spanish|arabic|multilingual|i18n",
+   "builder": "\"## Other languages\" in AGENTS.md (python3 /opt/gsws/gsi18n.py; never fr/ de/ folders).",
+   "mcp": "languages (add / remove) and translations (set words).",
+   "signs": [
+    "fr/ de/ es/ folders with copied pages",
+    "a hand-made language switcher"
+   ],
+   "check": "languages"
+  },
+  {
+   "id": "effects",
+   "name": "Effects and motion",
+   "since": 1,
+   "need": "appear, scroll, scenes, hover, loop, mouse, text, feel, sticky look",
+   "words": "animat\\w*|motion|effects?|fade|reveal|parallax|hover|scroll effect",
+   "builder": "Never add an animation library or your own reveal / scroll script: python3 /opt/gsws/gsfeatures.py fx <site> <page> '<css selector>' '<fx json>' sets the builder's own motion on one element (the owner edits it in the Motion panel). fx: in {type fade|up|down|left|right|zoom|zoomout|blur|reveal|curtain|flip|pop, dur, delay, ease smooth|snappy|gentle|bouncy|spring, str (strength %), from {o,x,y,s,r,b} (exact start look), stagger, order rtl|mid|rnd}; scroll {speed (parallax) | path {a,m,z: {x,y,s,r,b,o}} (look at the start / middle / end of the scroll), rg {s enter|in|mid, e in|mid|leave}}; scene {type fly|side|zoom|stack, len 1-4} on a section (its one inner block stays on screen; it moves the row of pictures/cards inside); hover {preset lift|grow|shrink|dim|glow}; loop {type float|pulse|spin|wiggle}; mouse {type tilt|magnet|drift}; text {type fade|rise|blur|dim|pop, by line|word|letter, on scroll}; phone soft; nophone; stuck {bg, o, blur, bd, sh soft|strong} (a header's look once the page is scrolled: never write your own scroll script or .scrolled class for this). The whole site: python3 /opt/gsws/gsfeatures.py fx <site> <page> body '{\"site\":{\"feel\":\"calm|smooth|lively|bold\",\"pt\":\"fade|slide|curtain|zoom\",\"smooth\":true}}' (smooth: smooth wheel scrolling; never add Lenis or a scroll library). Restraint: one strong moment per page (a hero or one scene), gentle elsewhere. Motion+ only when a finished site's owner asks.",
+   "mcp": "element_edit {op:\"effects\", ref, fx {in {type fade|up|down|left|right|zoom|zoomout|blur|reveal|curtain|flip|pop, str, from, delay, stagger, order}, scroll {speed | path {a,m,z}, rg}, scene {type fly|side|zoom|stack, len} (on a section), hover {preset lift|grow|glow}, press, loop {type float|pulse|spin}, mouse {type tilt|magnet|drift}, text {type, by line|word|letter}}}, stuck {bg #hex|var(--gs-…), o 0-100, blur px, bd #hex|var(--gs-border), sh soft|strong} (When the page is scrolled: the look once the visitor has scrolled, for a Sticky / Fixed header)}; the whole site: {op:\"site_motion\", feel calm|smooth|lively|bold, pt fade|slide|curtain|zoom, smooth true|false (smooth wheel scrolling)} (keys left out stay as they are).",
+   "signs": [
+    "AOS (data-aos), GSAP, ScrollReveal, WOW, anime.js",
+    "an own IntersectionObserver reveal script"
+   ],
+   "check": "effects"
+  },
+  {
+   "id": "interactions",
+   "name": "Interactions (show / hide on click)",
+   "since": 1,
+   "need": "only a plain show/hide that is none of the blocks above (a 'Read more' that opens one paragraph)",
+   "words": "show|hide|reveal|read more|expand",
+   "builder": "Rare: prefer the blocks above. data-gs-on rules as the Interactions panel writes them.",
+   "mcp": "element_edit interactions {ref, rules [{trigger click|hover, action toggle|show|hide|scroll|close, target}]} — never for a price switch, tabs, FAQ or popup.",
+   "signs": [],
+   "check": null
+  },
+  {
+   "id": "components",
+   "name": "Components (main + copies, properties, variants)",
+   "since": 1,
+   "need": "anything used more than once: header, footer, CTA band, buttons, cards (copies may have own words/photos)",
+   "words": "components?|shared|reuse|header|footer|cta",
+   "builder": "\"## Shared parts\" and \"## The site's component library\" (Main and copies) in AGENTS.md: edit parts/<name>.html or the copy marked data-gs-main to change every copy; change one copy right on it (its own change, data-gs-ov); never add/remove/move layers inside a copy.",
+   "mcp": "component (list / rename / rebuild / relink); element_edit on a copy changes that copy only (its own change); element_edit set_component {ref, label}.",
+   "signs": [
+    "a header / footer / CTA written differently on one page",
+    "one copy's layers added / removed / moved instead of editing the main"
+   ],
+   "check": "existing:gsparts.check"
+  },
+  {
+   "id": "theme",
+   "name": "Theme colours, fonts and text styles",
+   "since": 1,
+   "need": "every colour, font and text size",
+   "words": "colou?rs?|fonts?|typography|text styles?|brand|theme",
+   "builder": "\"## One theme for the whole site\" in AGENTS.md (var(--gs-…) only).",
+   "mcp": "theme_get / theme_set; element_edit style with var(--gs-…); apply_text_style.",
+   "signs": [
+    "hex / rgb colours or font names typed into sections",
+    "style=\"…\" on words"
+   ],
+   "check": "existing:gstheme.check"
+  },
+  {
+   "id": "sizes",
+   "name": "Size styles (page width, side space…)",
+   "since": 1,
+   "need": "the page width, side space, radii and other sizes used across the site",
+   "words": "page width|container|wrapper|max.?width|side space|gutter|sizes?",
+   "builder": "\"Size styles\" in \"## One theme for the whole site\" (theme.css --gs-sN + its gs-sizes note).",
+   "mcp": "theme_get shows the sizes; change them with theme_set, use var(--gs-sN) in styles.",
+   "signs": [
+    "the same width typed again instead of var(--container) / var(--gs-sN)"
+   ],
+   "check": null
+  },
+  {
+   "id": "pictures",
+   "name": "Picture focus point + background-picture description",
+   "since": 9,
+   "need": "photo focus point, background-picture alt",
+   "words": "focus point|object-position|background-position|crop(?:ped)?|alt text|background (?:image|picture|photo)",
+   "builder": "A photo's crop: object-position (an <img>) or background-position (a box's picture) as \"X% Y%\" in the site's stylesheet; the owner moves it with the 9-point Focus grid. A picture behind a box: describe it with data-gs-alt=\"…\" on the box (never role/aria-label by hand); empty = decoration.",
+   "mcp": "element_edit set_image {ref, focus: \"50% 20%\" | top-left … bottom-right, device} on an <img> (object-position) or on a box with a background picture (background-position); set_image {ref: <box>, alt} describes a background picture (a picture-only box becomes role=img, a box with text gets it as its label and its text stays readable; \"\" removes it). A new background picture is still style background-image.",
+   "signs": [
+    "role=\"img\" + aria-label typed by hand on a box that holds text",
+    "a background-position written as words instead of X% Y%"
+   ],
+   "check": null
+  },
+  {
+   "id": "autotext",
+   "name": "Auto text sizes on tablet and phone",
+   "since": 10,
+   "need": "phone text sizes",
+   "words": "responsive (?:font|text) size|font-size on (?:phone|mobile|tablet)|smaller (?:headings?|text) on (?:phone|mobile)",
+   "builder": "Tablet and phone text sizes are automatic when the site has Auto text sizes on (new sites; Styles → Text styles switch): a size set on desktop (a text style or one text) shrinks by itself (16 + (size − 16) × .75 on tablet, × .5 on phone). Set a tablet or phone size only to override it; never write clamp() or vw font sizes by hand.",
+   "mcp": "element_edit {op: devices, auto_text: true|false} turns Auto text sizes on or off for the site (theme_get shows \"autotext\": {on, def}). With it on, set desktop sizes only; a style op with device tablet / phone font-size still overrides Auto there.",
+   "signs": [
+    "a phone font-size typed by hand for every heading on a site with Auto text sizes on",
+    "font-size: clamp(…) or vw written by hand"
+   ],
+   "check": null
+  }
+ ],
+ "rules": [
+  {
+   "id": "panel",
+   "builder": "Build with the builder's own settings, so the owner can see and change everything in the Design panel: every style — sizes, spacing, colours, shadows, corners, borders, fonts, opacity and effects — goes in the site's stylesheet classes and theme tokens (var(--gs-…), the size styles var(--gs-sN), text styles), never in style=\"\" attributes. Never add a wrapper div only to cap a width: give the box itself its max width. Effects and hover looks: the builder's Effects (python3 /opt/gsws/gsfeatures.py guide effects). Type a fixed value into the page only when no setting or token can do it, and only for that one part.",
+   "mcp": "Build with the builder's own settings, so the owner can see and change everything in the Design panel: every style — sizes, spacing, colours, shadows, corners, borders, fonts, opacity — through element_edit op style {ref, device, set} (hover looks: op hover; text: apply_text_style; tokens from theme_get: var(--gs-…), size styles var(--gs-sN)); never style=\"\" attributes or <style> tags in HTML you insert or replace. Never add a wrapper div only to cap a width: set Max width on the box itself with op style. Type a fixed value into the HTML only when no op or token can do it, and only for that one part.",
+   "short_builder": "every style (sizes, colours, shadows…): site CSS + tokens, never style=\"\" or a wrapper div only to cap a width → `panel`",
+   "short_mcp": "every style (sizes, colours, shadows…): op style + tokens, never style=\"\" or a wrapper div only to cap a width → `panel`"
+  }
+ ]
+}

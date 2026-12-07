@@ -1,0 +1,30 @@
+/* Bilvo theme links — points this design's own color/font variables at theme.css. Made by the builder. */
+:root {
+  --bg: var(--gs-bg);
+  --bg-2: var(--gs-dark);
+  --bg-3: var(--gs-c32);
+  --bg-4: var(--gs-c33);
+  --bg-5: var(--gs-c34);
+  --line: color-mix(in srgb, var(--gs-c1) 8.0%, transparent);
+  --line-2: color-mix(in srgb, var(--gs-c1) 12.0%, transparent);
+  --line-3: color-mix(in srgb, var(--gs-c1) 5.0%, transparent);
+  --text: var(--gs-text);
+  --text-2: var(--gs-c35);
+  --muted: var(--gs-c37);
+  --faint: var(--gs-c38);
+  --mint: var(--gs-c11);
+  --mint-deep: var(--gs-c27);
+  --tint-1: var(--gs-c28);
+  --tint-2: var(--gs-c29);
+  --cta: var(--gs-c36);
+  --cta-ink: var(--gs-bg);
+  --red: var(--gs-c7);
+  --red-soft: color-mix(in srgb, var(--gs-c7) 12.0%, transparent);
+  --amber: var(--gs-c8);
+  --amber-soft: color-mix(in srgb, var(--gs-c8) 12.0%, transparent);
+  --blue: var(--gs-c30);
+  --violet: var(--gs-c31);
+  --rose: var(--gs-c12);
+  --font: var(--gs-font-body);
+  --font-display: var(--gs-font-heading);
+}

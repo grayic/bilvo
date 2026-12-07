@@ -1,0 +1,7 @@
+/* palette.css — Forest Floor (forest-floor). Load AFTER tokens.css. Made by palette/palette.py */
+:root {
+  --accent: #2D6A4F;
+  --accent-rgb: 45, 106, 79;
+  --accent-ink: #2D6A4F;
+  --accent-soft: #EAF7F0;
+}

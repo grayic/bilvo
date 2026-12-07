@@ -1,0 +1,12 @@
+/* palette.css — Studio Pop, tuned for Long Table (vibrant: hot pink actions, sunflower highlights, deep violet ink + band, deep cobalt band). Load AFTER tokens.css. Base: palette/palette.py --id studio-pop; contrast-checked by palette/contrast.py */
+:root {
+  --accent: #CC0D50;
+  --accent-hi: #FF4F79;
+  --accent-deep: #B8124A;
+  --accent-soft: #FED5DA;
+  --on-accent: #FFFFFF;
+  --zest: #FFBE0B;
+  --text: #1A0E33;
+  --band: #1A0E33;
+  --band-2: #0B2A66;
+}

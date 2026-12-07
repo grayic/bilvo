@@ -1,0 +1,22 @@
+{
+ "_": "Raylo motion rules — read by motion/motion.js. Calm: soft rises, photo cards ease in, no bounce.",
+ "personality": "calm",
+ "accent": "--accent",
+ "headings": "h1, h2, .t-display, .t-h1, .t-h2",
+ "noSplit": "[class*=\"-card\"], [class*=\"card\"] h3, .svc-card, .review, .faq, details, header, footer, nav, .cta-band__strip, button, table, form",
+ "eyebrows": ".tag",
+ "wipes": "mark, .hl",
+ "groups": "[class*=\"grid\"], [class*=\"list\"], [class*=\"cards\"], [class*=\"stats\"], [class*=\"steps\"], .trust, .faq, .reviews, .ticks, [data-m-stagger]",
+ "chips": ".tag, .rating",
+ "cards": ".svc-card, .review, article, [class*=\"-card\"]",
+ "spotlight": "",
+ "lift": "",
+ "nav": ".site-head",
+ "buttons": ".btn",
+ "legacy": { "reveal": "[data-reveal]", "group": "[data-reveal-group]", "extra": "", "inClass": "in" },
+ "skipCount": "[data-count]",
+ "progress": false,
+ "cursorGlow": false,
+ "parallax": true,
+ "magnetic": false
+}

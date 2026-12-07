@@ -1,0 +1,24 @@
+/* palette.css — user palette #4FD1A5 #2A8F6D. Load AFTER tokens.css. Made by palette/palette.py */
+:root {
+  --mint: #4FD1A5;
+  --mint-rgb: 79, 209, 165;
+  --mint-deep: #038563;
+  --tint-1: #C2EDDA;
+  --tint-2: #E5F9F0;
+  --blue: #C2891F;
+  --violet: #D175A7;
+  --rose: #2A8F6D;
+  /* gs-neutrals family=midnight-navy band=brand-deep bg=#03150E button=#DFE9E4 darkband=- */
+  --bg: #03150E;
+  --bg-2: #091B15;
+  --bg-3: #0E2019;
+  --bg-4: #052B1F;
+  --bg-5: #0A3628;
+  --cta-ink: #03150E;
+  --text: #F1FBF6;
+  --text-2: #CFD8D4;
+  --cta: #DFE9E4;
+  --muted: #8A9992;
+  --faint: #83928B;
+  /* gs-neutral-fills #03150E #052B1F #091B15 #0A3628 #0E2019 (grounds and bands: palette/contrast.py never nudges them) */
+}

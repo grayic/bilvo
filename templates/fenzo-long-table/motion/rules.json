@@ -1,0 +1,21 @@
+{
+ "personality": "calm",
+ "accent": "--accent",
+ "nav": ".site-head, body > header",
+ "buttons": ".btn",
+ "headings": "h1, h2, .t-display, .t-h1, .t-h2",
+ "cards": ".dish-card, .note, .recipe, .ticket, .loc, article",
+ "spotlight": ".card",
+ "lift": "",
+ "legacy": {
+  "reveal": "[data-reveal]",
+  "group": "[data-reveal-group]",
+  "extra": "",
+  "inClass": "in"
+ },
+ "progress": true,
+ "cursorGlow": false,
+ "parallax": true,
+ "magnetic": false,
+ "smoothScroll": false
+}

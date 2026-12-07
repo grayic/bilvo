@@ -1,0 +1,63 @@
+/* Bilvo theme — this site's colors and fonts, all in one place. The builder's Style panel edits it. */
+/* gs-labels: {"--gs-c1": "Border 1", "--gs-c2": "Color 2", "--gs-c3": "Background 3", "--gs-c4": "Background 4", "--gs-c5": "Color 5", "--gs-c6": "Background 6", "--gs-c7": "Background 7", "--gs-c8": "Color 8", "--gs-c9": "Background 9", "--gs-c10": "Color 10", "--gs-c11": "Text 11", "--gs-c12": "Color 12", "--gs-c13": "Background 13", "--gs-c14": "Background 14", "--gs-c15": "Color 15", "--gs-c16": "Color 16", "--gs-c17": "Color 17", "--gs-c18": "Color 18", "--gs-c19": "Color 19", "--gs-c20": "Color 20", "--gs-c21": "Color 21", "--gs-c22": "Color 22", "--gs-c23": "Color 23", "--gs-c24": "Color 24", "--gs-c25": "Color 25", "--gs-c26": "Color 26", "--gs-c27": "Color 27", "--gs-c28": "Color 28", "--gs-c29": "Color 29", "--gs-c30": "Background 30", "--gs-c31": "Color 31", "--gs-c32": "Background 32", "--gs-c33": "Background 33", "--gs-c34": "Background 34", "--gs-c35": "Text 35", "--gs-c36": "Button 36", "--gs-c37": "Text 37", "--gs-c38": "Text 38", "--gs-c39": "Background 39", "--gs-c40": "Background 40", "--gs-c41": "Text 41", "--gs-c42": "Text 42", "--gs-c43": "Text 43", "--gs-c44": "Text 44", "--gs-c45": "Background 45", "--gs-font-3": "Font 1", "--gs-font-4": "Font 2"} */
+:root {
+  --gs-bg: #03150e;   /* Background */
+  --gs-surface: color-mix(in srgb, var(--gs-text) 5%, var(--gs-bg));   /* Cards and bands */
+  --gs-text: #f1fbf6;   /* Text and headings */
+  --gs-muted: color-mix(in srgb, var(--gs-text) 65%, var(--gs-bg));   /* Secondary text */
+  --gs-border: color-mix(in srgb, var(--gs-text) 14%, var(--gs-bg));   /* Lines and borders */
+  --gs-brand: #f1fbf6;   /* Brand (buttons, links) */
+  --gs-on-brand: #111111;   /* Text on brand */
+  --gs-accent: var(--gs-brand);   /* Accent */
+  --gs-dark: #091b15;   /* Dark sections */
+  --gs-on-dark: #ffffff;   /* Text on dark */
+  --gs-font-heading: "Albert Sans", system-ui, -apple-system, 'Segoe UI', sans-serif;   /* Headings */
+  --gs-font-body: "Albert Sans", system-ui, -apple-system, 'Segoe UI', sans-serif;   /* Body text */
+  --gs-c1: #ffffff;   /* Border 1 */
+  --gs-c2: #000000;   /* Color 2 */
+  --gs-c3: #0c0d0e;   /* Background 3 */
+  --gs-c4: #0b0c0d;   /* Background 4 */
+  --gs-c5: #08090a;   /* Color 5 */
+  --gs-c6: #d0d6e0;   /* Background 6 */
+  --gs-c7: #f2555a;   /* Background 7 */
+  --gs-c8: #f0b45a;   /* Color 8 */
+  --gs-c9: #121315;   /* Background 9 */
+  --gs-c10: #141516;   /* Color 10 */
+  --gs-c11: #4fd1a5;   /* Text 11 */
+  --gs-c12: #2a8f6d;   /* Color 12 */
+  --gs-c13: #0e0f10;   /* Background 13 */
+  --gs-c14: #0d0e0f;   /* Background 14 */
+  --gs-c15: #0f1011;   /* Color 15 */
+  --gs-c16: #1c1d20;   /* Color 16 */
+  --gs-c17: #26282c;   /* Color 17 */
+  --gs-c18: #f7f8f8;   /* Color 18 */
+  --gs-c19: #8a8f98;   /* Color 19 */
+  --gs-c20: #80858d;   /* Color 20 */
+  --gs-c21: #e9e4ff;   /* Color 21 */
+  --gs-c22: #dcebff;   /* Color 22 */
+  --gs-c23: #e6e6e7;   /* Color 23 */
+  --gs-c24: #7aa2ff;   /* Color 24 */
+  --gs-c25: #b49cff;   /* Color 25 */
+  --gs-c26: #f59ad3;   /* Color 26 */
+  --gs-c27: #038563;   /* Color 27 */
+  --gs-c28: #c2edda;   /* Color 28 */
+  --gs-c29: #e5f9f0;   /* Color 29 */
+  --gs-c30: #c2891f;   /* Background 30 */
+  --gs-c31: #d175a7;   /* Color 31 */
+  --gs-c32: #0e2019;   /* Background 32 */
+  --gs-c33: #052b1f;   /* Background 33 */
+  --gs-c34: #0a3628;   /* Background 34 */
+  --gs-c35: #cfd8d4;   /* Text 35 */
+  --gs-c36: #dfe9e4;   /* Button 36 */
+  --gs-c37: #8a9992;   /* Text 37 */
+  --gs-c38: #83928b;   /* Text 38 */
+  --gs-c39: #050607;   /* Background 39 */
+  --gs-c40: #444444;   /* Background 40 */
+  --gs-c41: #e39a9c;   /* Text 41 */
+  --gs-c42: #c9a8ff;   /* Text 42 */
+  --gs-c43: #9fe3c9;   /* Text 43 */
+  --gs-c44: #8fb4ff;   /* Text 44 */
+  --gs-c45: #f2f3f5;   /* Background 45 */
+  --gs-font-3: 'Albert Sans';   /* Font 1 */
+  --gs-font-4: "Inter", "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;   /* Font 2 */
+}

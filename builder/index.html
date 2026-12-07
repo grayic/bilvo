@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilvo Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="{{P}}/static/favicon.svg">
+<meta name="theme-color" content="#020202">
+<script>
+/* builder theme (2026-10-26): light / dark / system, saved per browser in localStorage gsw_theme (default dark).
+   Runs before app.css so the first paint is already the right colour; window.gsTheme is what Settings → Appearance calls. */
+(function () {
+  var K = "gsw_theme", mq = matchMedia("(prefers-color-scheme: dark)");
+  function pref() { try { var v = localStorage.getItem(K); return v === "light" || v === "system" ? v : "dark"; } catch (e) { return "dark"; } }
+  function apply() {
+    var p = pref(), t = p === "system" ? (mq.matches ? "dark" : "light") : p, h = document.documentElement;
+    h.dataset.theme = t; h.dataset.themePref = p;
+    document.querySelectorAll("img.gs-logo").forEach(function (i) { i.src = i.src.replace(/logo(-dark)?\.svg/, t === "light" ? "logo-dark.svg" : "logo.svg"); });
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#f5f6f4" : "#020202";
+    dispatchEvent(new CustomEvent("gstheme", { detail: { theme: t, pref: p } }));
+  }
+  window.gsTheme = { pref: pref, set: function (v) { try { localStorage.setItem(K, v); } catch (e) {} apply(); }, apply: apply, theme: function () { return document.documentElement.dataset.theme; } };
+  if (mq.addEventListener) mq.addEventListener("change", function () { if (pref() === "system") apply(); });
+  apply(); document.addEventListener("DOMContentLoaded", apply);
+})();
+</script>
+<link rel="stylesheet" href="{{P}}/static/app.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{P}}/static/signin-light.css">
+</head>
+<body class="mode-out">
+<header class="bar">
+  <a class="logo" href="{{P}}/" title="Bilvo Builder"><img class="gs-mark" src="{{P}}/static/mark.svg" alt="Bilvo" width="22" height="22"><img class="gs-logo" src="{{P}}/static/logo.svg" alt="Bilvo" width="112" height="15"></a>
+  <!-- Your sites: the search sits in the top bar (2026-11-10) -->
+  <div class="bar-search" id="barSearch"><label class="dsearch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><input id="dashQ" placeholder="Search your sites" autocomplete="off" spellcheck="false"><kbd class="dkbd" title="Press / to search">/</kbd></label></div>
+  <div class="bar-mid" id="barMid"></div>
+  <div class="bar-center" id="barCenter">
+    <div class="seg dev" role="group" aria-label="Device">
+      <button data-dev="desktop" class="on" title="Desktop" aria-label="Desktop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21H16M14 21C13.1716 21 12.5 20.3284 12.5 19.5V17L12 17M14 21H10M10 21H8M10 21C10.8284 21 11.5 20.3284 11.5 19.5V17L12 17M12 17V21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16 3H8C5.17157 3 3.75736 3 2.87868 3.87868C2 4.75736 2 6.17157 2 9V11C2 13.8284 2 15.2426 2.87868 16.1213C3.75736 17 5.17157 17 8 17H16C18.8284 17 20.2426 17 21.1213 16.1213C22 15.2426 22 13.8284 22 11V9C22 6.17157 22 4.75736 21.1213 3.87868C20.2426 3 18.8284 3 16 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button><button data-dev="tablet" title="Tablet" aria-label="Tablet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H9.5C6.67157 2 5.25736 2 4.37868 2.87868C3.5 3.75736 3.5 5.17157 3.5 8V16C3.5 18.8284 3.5 20.2426 4.37868 21.1213C5.25736 22 6.67157 22 9.5 22H14.5C17.3284 22 18.7426 22 19.6213 21.1213C20.5 20.2426 20.5 18.8284 20.5 16V8C20.5 5.17157 20.5 3.75736 19.6213 2.87868C18.7426 2 17.3284 2 14.5 2Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M12.125 19H12M12.25 19C12.25 19.1381 12.1381 19.25 12 19.25C11.8619 19.25 11.75 19.1381 11.75 19C11.75 18.8619 11.8619 18.75 12 18.75C12.1381 18.75 12.25 18.8619 12.25 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button><button data-dev="phone" title="Phone" aria-label="Phone"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2H10.5C8.14298 2 6.96447 2 6.23223 2.73223C5.5 3.46447 5.5 4.64298 5.5 7V17C5.5 19.357 5.5 20.5355 6.23223 21.2678C6.96447 22 8.14298 22 10.5 22H13.5C15.857 22 17.0355 22 17.7678 21.2678C18.5 20.5355 18.5 19.357 18.5 17V7C18.5 4.64298 18.5 3.46447 17.7678 2.73223C17.0355 2 15.857 2 13.5 2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.125 19H12M12.25 19C12.25 19.1381 12.1381 19.25 12 19.25C11.8619 19.25 11.75 19.1381 11.75 19C11.75 18.8619 11.8619 18.75 12 18.75C12.1381 18.75 12.25 18.8619 12.25 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
+    </div>
+    <div class="seg zoom" id="zoomC" role="group" aria-label="Zoom"><button type="button" data-z="-" title="Zoom out (⌘ −)" aria-label="Zoom out">−</button><button type="button" data-z="0" id="zoomPct" title="Back to 100% (⌘ 0)">100%</button><button type="button" data-z="+" title="Zoom in (⌘ +)" aria-label="Zoom in">+</button></div>
+  </div>
+  <div class="bar-tools" id="barTools">
+    <button class="ibtn up-top" id="tUpgrade" title="Get a Bilvo redesign (free)" aria-label="Get a Bilvo redesign" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></button>
+    <div class="seg mode" role="group" aria-label="Mode">
+      <button data-mode="preview" class="on"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Preview</span></button><button data-mode="edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4249 4.60509L17.4149 3.6151C18.2351 2.79497 19.5648 2.79497 20.3849 3.6151C21.205 4.43524 21.205 5.76493 20.3849 6.58507L19.3949 7.57506M16.4249 4.60509L9.76558 11.2644C9.25807 11.772 8.89804 12.4078 8.72397 13.1041L8 16L10.8959 15.276C11.5922 15.102 12.228 14.7419 12.7356 14.2344L19.3949 7.57506M16.4249 4.60509L19.3949 7.57506" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M18.9999 13.5C18.9999 16.7875 18.9999 18.4312 18.092 19.5376C17.9258 19.7401 17.7401 19.9258 17.5375 20.092C16.4312 21 14.7874 21 11.4999 21H11C7.22876 21 5.34316 21 4.17159 19.8284C3.00003 18.6569 3 16.7712 3 13V12.5C3 9.21252 3 7.56879 3.90794 6.46244C4.07417 6.2599 4.2599 6.07417 4.46244 5.90794C5.56879 5 7.21252 5 10.5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Edit</span></button>
+    </div>
+    <button class="pub" id="tPublish">Publish</button>
+  </div>
+  <!-- Your sites: a New site button in the top bar too (2026-11-11) -->
+  <button type="button" class="bar-new" id="barNew"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M19 12H5"/></svg><span>New site</span></button>
+  <div class="bar-right" id="barRight"></div>
+</header>
+
+<!-- the app sidebar (2026-11-10: "a fixed left sidebar like the builder… Workspace, Settings… the user's email at the bottom"):
+     on Your sites and Settings; appnav.js fills the account box at the bottom -->
+<aside class="appnav" id="appNav" aria-label="Main">
+  <button type="button" class="an-new" id="anNew"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M19 12H5"/></svg><span>New site</span></button>
+  <nav class="an-menu">
+    <a href="#/" data-an="dash"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M13.6903 19.4567C13.5 18.9973 13.5 18.4149 13.5 17.25C13.5 16.0851 13.5 15.5027 13.6903 15.0433C13.944 14.4307 14.4307 13.944 15.0433 13.6903C15.5027 13.5 16.0851 13.5 17.25 13.5C18.4149 13.5 18.9973 13.5 19.4567 13.6903C20.0693 13.944 20.556 14.4307 20.8097 15.0433C21 15.5027 21 16.0851 21 17.25C21 18.4149 21 18.9973 20.8097 19.4567C20.556 20.0693 20.0693 20.556 19.4567 20.8097C18.9973 21 18.4149 21 17.25 21C16.0851 21 15.5027 21 15.0433 20.8097C14.4307 20.556 13.944 20.0693 13.6903 19.4567Z" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5"/><path d="M13.6903 8.95671C13.5 8.49728 13.5 7.91485 13.5 6.75C13.5 5.58515 13.5 5.00272 13.6903 4.54329C13.944 3.93072 14.4307 3.44404 15.0433 3.1903C15.5027 3 16.0851 3 17.25 3C18.4149 3 18.9973 3 19.4567 3.1903C20.0693 3.44404 20.556 3.93072 20.8097 4.54329C21 5.00272 21 5.58515 21 6.75C21 7.91485 21 8.49728 20.8097 8.95671C20.556 9.56928 20.0693 10.056 19.4567 10.3097C18.9973 10.5 18.4149 10.5 17.25 10.5C16.0851 10.5 15.5027 10.5 15.0433 10.3097C14.4307 10.056 13.944 9.56928 13.6903 8.95671Z" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5"/><path d="M3.1903 19.4567C3 18.9973 3 18.4149 3 17.25C3 16.0851 3 15.5027 3.1903 15.0433C3.44404 14.4307 3.93072 13.944 4.54329 13.6903C5.00272 13.5 5.58515 13.5 6.75 13.5C7.91485 13.5 8.49728 13.5 8.95671 13.6903C9.56928 13.944 10.056 14.4307 10.3097 15.0433C10.5 15.5027 10.5 16.0851 10.5 17.25C10.5 18.4149 10.5 18.9973 10.3097 19.4567C10.056 20.0693 9.56928 20.556 8.95671 20.8097C8.49728 21 7.91485 21 6.75 21C5.58515 21 5.00272 21 4.54329 20.8097C3.93072 20.556 3.44404 20.0693 3.1903 19.4567Z" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5"/><path d="M3.1903 8.95671C3 8.49728 3 7.91485 3 6.75C3 5.58515 3 5.00272 3.1903 4.54329C3.44404 3.93072 3.93072 3.44404 4.54329 3.1903C5.00272 3 5.58515 3 6.75 3C7.91485 3 8.49728 3 8.95671 3.1903C9.56928 3.44404 10.056 3.93072 10.3097 4.54329C10.5 5.00272 10.5 5.58515 10.5 6.75C10.5 7.91485 10.5 8.49728 10.3097 8.95671C10.056 9.56928 9.56928 10.056 8.95671 10.3097C8.49728 10.5 7.91485 10.5 6.75 10.5C5.58515 10.5 5.00272 10.5 4.54329 10.3097C3.93072 10.056 3.44404 9.56928 3.1903 8.95671Z" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Workspace</span></a>
+    <a href="#/templates" data-an="templates" id="anTpl" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3.5 8H20.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 12L17 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 16H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M9 8V21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Templates</span></a>
+    <a href="#/settings" data-an="settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M3.95631 10.5829L3.03254 9.07084C2.74505 8.60024 2.7389 8.00978 3.01652 7.5333L3.63533 6.47124C3.90953 6.00064 4.41721 5.71571 4.96162 5.7269L6.69131 5.76245C6.92616 5.76728 7.15379 5.68727 7.34333 5.54846C7.79531 5.21745 8.28334 4.93276 8.80042 4.70139C9.01191 4.60675 9.19222 4.45165 9.30469 4.24903L10.1203 2.77965C10.3847 2.30328 10.8865 2.00781 11.4312 2.00781H12.6937C13.2384 2.00781 13.7403 2.30329 14.0047 2.77966L14.8202 4.24902C14.9327 4.45165 15.113 4.60675 15.3245 4.70139C15.8416 4.93274 16.3296 5.2174 16.7815 5.54838C16.9711 5.68718 17.1987 5.76718 17.4336 5.76235L19.1634 5.72676C19.7078 5.71557 20.2155 6.00049 20.4897 6.47111L21.1085 7.53314C21.3862 8.00963 21.38 8.60009 21.0925 9.07068L20.1687 10.5828C20.0481 10.7803 20.002 11.0134 20.0235 11.2439C20.0707 11.7486 20.0707 12.267 20.0235 12.7717C20.002 13.0022 20.0481 13.2353 20.1687 13.4329L21.0924 14.9448C21.3799 15.4154 21.3861 16.0058 21.1084 16.4823L20.4896 17.5444C20.2154 18.015 19.7077 18.2999 19.1633 18.2887L17.4338 18.2531C17.1989 18.2483 16.9713 18.3283 16.7817 18.4671C16.3297 18.7982 15.8416 19.0829 15.3245 19.3142C15.113 19.4089 14.9327 19.564 14.8202 19.7666L14.0047 21.236C13.7403 21.7123 13.2384 22.0078 12.6937 22.0078H11.4312C10.8866 22.0078 10.3847 21.7123 10.1203 21.236L9.30468 19.7665C9.19222 19.5639 9.01191 19.4088 8.80042 19.3142C8.28329 19.0828 7.79519 18.798 7.34316 18.467C7.15362 18.3282 6.92597 18.2482 6.69111 18.253L4.96175 18.2886C4.41733 18.2998 3.90963 18.0148 3.63543 17.5442L3.01663 16.4822C2.739 16.0057 2.74515 15.4152 3.03264 14.9446L3.95631 13.4327C4.07699 13.2351 4.12309 13.002 4.10154 12.7715C4.05437 12.267 4.05438 11.7486 4.10154 11.244C4.12308 11.0135 4.07699 10.7805 3.95631 10.5829Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12.0625" cy="12.0078" r="3.5" stroke="currentColor" stroke-width="1.5"/></svg><span>Settings</span></a>
+  </nav>
+  <span class="an-grow"></span>
+  <nav class="an-menu an-low">
+    <a href="https://bilvo.io/help" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg><span>Help center</span></a>
+  </nav>
+  <div class="an-me" id="anMe"></div>
+</aside>
+
+<!-- signed out -->
+<div id="signing" class="signing" hidden><span class="spin"></span><p>Signing you in…</p></div>
+<main id="vOut" class="view sign" hidden>
+  <!-- sign in / sign up (2026-10-22): full height; the form on the left, the live product tour on the right -->
+  <section class="sign-l">
+    <a class="sign-logo" href="https://bilvo.io"><img class="gs-logo" src="{{P}}/static/logo.svg" alt="Bilvo" width="112" height="15"></a>
+    <div class="sign-box">
+      <h1>Build your website, <span class="hl">your way</span></h1>
+      <p class="lead" data-mac="Sign in or create a free account. Design it yourself in a visual editor, and ask AI whenever you want with the Claude or ChatGPT plan you already have.">Sign in or create a free account. Describe your business and Bilvo AI builds your website. Then change anything in the visual editor, or just ask.</p>
+      <div id="btnLogin" class="sign-forms">
+        <button class="btn sign-google" id="signGoogle" type="button" hidden><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continue with Google</span></button>
+        <p class="sign-or" id="signOr" hidden><span>or</span></p>
+        <form id="signForm" class="sign-form" novalidate>
+          <label for="signEmail">Email</label>
+          <input id="signEmail" type="email" autocomplete="email" placeholder="you@business.com" required>
+          <button class="btn grad" type="submit" id="signSend">Email me a sign-in link</button>
+          <p class="sign-err" id="signErr" hidden></p>
+          <p class="sign-note"><span class="sign-note-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>No password needed. New here? This creates your free account.</span></p>
+        </form>
+        <div class="sign-sent" id="signSent" hidden>
+          <span class="sign-mail"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+          <h3>Check your inbox</h3><p>We sent a sign-in link to <b id="signTo"></b>. It works once, for 20 minutes.</p>
+          <button class="linkbtn" id="signAgain" type="button">Use a different email</button>
+        </div>
+      </div>
+      <p class="small dim" id="autoSign" hidden><span class="spin"></span> Signing you in…</p>
+</div>
+    <p class="sign-foot"><a href="https://bilvo.io/terms" target="_blank" rel="noopener">Terms</a><a href="https://bilvo.io/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://bilvo.io/support" target="_blank" rel="noopener">Help</a></p>
+  </section>
+  <section class="sign-r">
+    <div class="sign-dawn" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="demo" aria-hidden="true" data-step="0">
+      <div class="demo-win">
+        <div class="demo-bar"><i></i><i></i><i></i><span>castbay.bilvo.live</span></div>
+        <div class="demo-body">
+          <div class="demo-chat">
+            <div class="demo-msg you"><span id="demoType"></span><b class="demo-caret"></b></div>
+            <div class="demo-msg ai"><span class="demo-dot"></span><span class="demo-steps"><em>Picking a design</em><em>Writing your pages</em><em>Choosing photos</em><em>Checking every detail</em></span></div>
+          </div>
+          <div class="demo-site">
+            <div class="ds-tools"><span class="ds-seg"><b>Preview</b><b class="on">Edit</b></span><span class="ds-grow"></span>
+              <span class="ds-btn" id="dsStyle"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C12.8417 22 14 22.1163 14 21C14 20.391 13.6832 19.9212 13.3686 19.4544C12.9082 18.7715 12.4523 18.0953 13 17C13.6667 15.6667 14.7778 15.6667 16.4815 15.6667C17.3334 15.6667 18.3334 15.6667 19.5 15.5C21.601 15.1999 22 13.9084 22 12Z" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="9.5" r="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.125 15H7M7.25 15C7.25 15.1381 7.13807 15.25 7 15.25C6.86193 15.25 6.75 15.1381 6.75 15C6.75 14.8619 6.86193 14.75 7 14.75C7.13807 14.75 7.25 14.8619 7.25 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Style</span>
+              <span class="ds-btn" id="dsSeoBtn"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>SEO</span><span class="ds-pub" id="dsPub">Publish</span></div>
+            <div class="ds-frame" id="dsFrame"><iframe id="dsIframe" title="" tabindex="-1" loading="lazy" scrolling="no"></iframe><div class="ds-build" id="dsBuild"></div></div>
+            <div class="ds-panel" id="dsPanel"><b>Style</b><p>Color theme</p><div><i class="t1"></i><i class="t2" id="dsT2"></i><i class="t3"></i><i class="t4"></i></div><p>Fonts</p><span>Aa · Friendly</span></div>
+            <div class="ds-seo" id="dsSeo"><div class="ds-seo-h"><span class="ds-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="v" id="dsRing" cx="18" cy="18" r="15.5"/></svg><b id="dsScore">0</b></span><span><b>SEO check</b><i>Every page, before it goes live</i></span></div>
+              <ul><li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Title and description</li><li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>One main heading per page</li><li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Image descriptions</li><li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Fast on phones</li><li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Sitemap and share image</li></ul></div>
+            <div class="ds-sel" id="dsSel"><span>Heading</span></div>
+            <div class="ds-add" id="dsAdd"><i></i><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.001 5.00003V19.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19.002 12.002L4.99998 12.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Add section</span></div>
+            <div class="ds-ask" id="dsAsk"><p><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg>New section</p><div><span id="dsAskT"></span><b><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></b></div></div>
+            <div class="ds-work" id="dsWork"><span class="spin"></span>Designing your new section…</div>
+            <div class="demo-cursor" id="dsCur"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6 2-3 6z" fill="#fff" stroke="#111"/></svg></div>
+            <div class="demo-toast" id="dsToast"></div>
+          </div>
+        </div>
+      </div>
+      <ol class="demo-labels"><li>Describe</li><li>Build</li><li>Explore</li><li>Edit text</li><li>Add with AI</li><li>Change style</li><li>SEO check</li><li>Publish</li></ol>
+    </div>
+      <ul class="out-why sign-why">
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12C2 8.46252 2 6.69377 3.0528 5.5129C3.22119 5.32403 3.40678 5.14935 3.60746 4.99087C4.86213 4 6.74142 4 10.5 4H13.5C17.2586 4 19.1379 4 20.3925 4.99087C20.5932 5.14935 20.7788 5.32403 20.9472 5.5129C22 6.69377 22 8.46252 22 12C22 15.5375 22 17.3062 20.9472 18.4871C20.7788 18.676 20.5932 18.8506 20.3925 19.0091C19.1379 20 17.2586 20 13.5 20H10.5C6.74142 20 4.86213 20 3.60746 19.0091C3.40678 18.8506 3.22119 18.676 3.0528 18.4871C2 17.3062 2 15.5375 2 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M10 16H11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.5 16L18 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2 9H22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg><span data-mac="&lt;b&gt;No extra AI bill.&lt;/b&gt; It uses the AI plan you already have."><b>AI built in.</b> 300 free AI credits on day one, then 100 a day for your first month. Paid plans add monthly credits or your own Claude or ChatGPT plan.</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M21 15H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M21 9H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span><b>Build free, publish anywhere.</b> Build and preview free. Go live on yourname.bilvo.live, your domain or your own hosting with a paid plan.</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg><span><b>Professional designs</b>, made for your business. Not a template.</span></li>
+      </ul>
+  </section>
+</main>
+
+<!-- onboarding (2026-10-22): new people land here after signing in; steps 2–4 continue in the builder with a step bar -->
+<main id="vOnb" class="view onb" hidden>
+  <!-- onboarding (2026-11-09): account → about you → your website → straight into the builder. No AI step:
+       the AI (a plan sign-in or an API key) is connected later from Settings, when they want it -->
+  <aside class="onb-rail">
+    <a class="sign-logo" href="#/"><img class="gs-logo" src="{{P}}/static/logo.svg" alt="Bilvo" width="112" height="15"></a>
+    <ol class="onb-steps" id="onbSteps">
+      <li class="done"><i>✓</i><span><b>Create your account</b><em>Done</em></span></li>
+      <li class="on"><i>2</i><span><b>About you</b><em>Two quick questions</em></span></li>
+      <li><i>3</i><span><b>Quick tour</b><em>What Bilvo can do, in 1 minute</em></span></li>
+      <li><i>4</i><span><b>Start building</b><em>Pick how to start</em></span></li>
+    </ol>
+    <div class="onb-acct"><p class="onb-who" id="onbWho"></p><button type="button" class="onb-out" id="onbOut" title="Log out to use another account">Log out</button></div>
+  </aside>
+  <section class="onb-main">
+    <!-- onboarding v2 (2026-12-03): 2 short questions → a 1-minute tour (trust first) → how to start -->
+    <!-- the questions in the same framed card as the tour (2026-12-05: "this part is not matching with next steps") -->
+    <form class="onb-card onb-hello" id="onbS1" novalidate>
+      <!-- the questions, the same size as the tour card (2026-12-05): the words and fields on the left, a peek at the tour on the right;
+           the website tool is a dropdown and can be left empty -->
+      <div class="tour-frame hello-frame">
+        <div class="hello-top"><div class="tour-dots hello-dots" id="helloDots" aria-hidden="true"></div></div>
+        <div class="hello-grid">
+          <div class="hello-form">
+            <h1>Welcome to Bilvo</h1>
+            <p class="lead">Two quick questions, then a 1-minute tour.</p>
+            <label class="label" for="onbName">Your name</label>
+            <input class="onb-in" id="onbName" type="text" autocomplete="given-name" maxlength="80" placeholder="Your first name">
+            <label class="label onb-q" for="onbTool">Website tool you use now <span class="opt">Optional</span></label>
+            <div class="onb-selw"><select class="onb-in onb-sel" id="onbTool"><option value="">Choose one</option><option value="Framer">Framer</option><option value="Webflow">Webflow</option><option value="Wix">Wix</option><option value="Squarespace">Squarespace</option><option value="WordPress">WordPress</option><option value="Other">Other</option><option value="None yet">Nothing yet</option></select></div>
+            <p class="sign-err" id="onbErr1" hidden></p>
+            <div class="hello-acts"><button type="submit" class="btn grad" id="onbNext">Continue <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button></div>
+          </div>
+
+        </div>
+      </div>
+    </form>
+    <section class="onb-card onb-tour" id="onbS2" hidden aria-labelledby="tourH">
+      <!-- the tour card (2026-12-03: "redesign these cards like a world-class designer", no "Quick tour" label):
+           one framed card, the clip on top with story-style progress bars and Skip, the words and buttons underneath -->
+      <div class="tour-frame">
+        <div class="tour-media" id="tourMedia">
+          <video id="tourVid" muted playsinline loop preload="auto" aria-hidden="true"></video>
+          <div class="tour-cmp" id="tourCmp" hidden></div>
+          <button type="button" class="tour-play" id="tourPlay" hidden aria-label="Play the video"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          <div class="tour-top"><div class="tour-dots" id="tourDots" role="tablist" aria-label="Tour slides"></div><button type="button" class="tour-skip" id="tourSkip">Skip</button></div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-copy"><span class="cmp-offer" id="tourTag" hidden><i></i>Free migration · Limited time</span><h1 id="tourH" class="tour-h"></h1><p class="tour-p" id="tourP"></p></div>
+          <div class="tour-acts"><button type="button" class="btn tour-back" id="tourBack">Back</button><button type="button" class="btn grad" id="tourNext">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button></div>
+        </div>
+      </div>
+      <p class="sign-err" id="onbErr2" hidden></p>
+    </section>
+  </section>
+</main>
+
+<!-- the dashboard: every site -->
+<!-- Templates (2026-11-12: "Add templates here… show the full template list in the right side, don't show in a modal"):
+     every template with its live preview, Use template (the AI adds your words) and Start as it is -->
+<main id="vTpl" class="dash tplv" hidden>
+  <div class="dash-in">
+    <div class="dash-head"><div><h1>Templates</h1><p class="dash-sub" id="tplvSub"></p></div></div>
+    <div class="tplv-tools"><label class="tpl-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tplvQ" class="tpl-q" type="search" placeholder="Search templates" aria-label="Search templates" autocomplete="off"></label>
+      <div class="tplv-cat" id="tplvCatW"><button type="button" class="tplv-catb" id="tplvCat" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 7H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 17H9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 17L21 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M15 7L21 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M6 7C6 6.06812 6 5.60218 6.15224 5.23463C6.35523 4.74458 6.74458 4.35523 7.23463 4.15224C7.60218 4 8.06812 4 9 4C9.93188 4 10.3978 4 10.7654 4.15224C11.2554 4.35523 11.6448 4.74458 11.8478 5.23463C12 5.60218 12 6.06812 12 7C12 7.93188 12 8.39782 11.8478 8.76537C11.6448 9.25542 11.2554 9.64477 10.7654 9.84776C10.3978 10 9.93188 10 9 10C8.06812 10 7.60218 10 7.23463 9.84776C6.74458 9.64477 6.35523 9.25542 6.15224 8.76537C6 8.39782 6 7.93188 6 7Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 17C12 16.0681 12 15.6022 12.1522 15.2346C12.3552 14.7446 12.7446 14.3552 13.2346 14.1522C13.6022 14 14.0681 14 15 14C15.9319 14 16.3978 14 16.7654 14.1522C17.2554 14.3552 17.6448 14.7446 17.8478 15.2346C18 15.6022 18 16.0681 18 17C18 17.9319 18 18.3978 17.8478 18.7654C17.6448 19.2554 17.2554 19.6448 16.7654 19.8478C16.3978 20 15.9319 20 15 20C14.0681 20 13.6022 20 13.2346 19.8478C12.7446 19.6448 12.3552 19.2554 12.1522 18.7654C12 18.3978 12 17.9319 12 17Z" stroke="currentColor" stroke-width="1.5"/></svg><span id="tplvCatL">All categories</span><i id="tplvCatN"></i><svg class="chev" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
+        <div class="tplv-catm" id="tplvCatM" hidden><label class="tplv-cats"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><input id="tplvCatQ" type="search" placeholder="Find a category" autocomplete="off" aria-label="Find a category"></label><div class="tplv-catl" id="tplvCatList" role="listbox" aria-label="Categories"></div></div></div></div>
+    <div class="tplv-grid" id="tplvGrid"></div>
+  </div>
+</main>
+<main id="vDash" class="dash" hidden>
+  <div class="dash-in">
+    <div class="dash-head">
+      <div><p class="eyebrow" id="dashHello"></p><h1>Your sites</h1><p class="dash-sub" id="dashSub"></p></div>
+      <button class="btn light" id="dashNew"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12.001 5.00003V19.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19.002 12.002L4.99998 12.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>New site</button>
+    </div>
+    <div class="dash-note" id="dashNote" hidden></div>
+    <div class="dash-tools">
+      <div class="dfilter" role="group" aria-label="Show"><button data-filter="all" class="on">All <i></i></button><button data-filter="live">Live <i></i></button><button data-filter="draft">Drafts <i></i></button></div>
+      <div class="dsort" role="group" aria-label="Sort"><button data-sort="edited" class="on">Recent</button><button data-sort="name">A–Z</button></div>
+    </div>
+    <div class="dhero-wrap" id="dashHero" hidden></div>
+    <div class="dgrid" id="dashGrid"></div>
+  </div>
+</main>
+
+<!-- Settings: account, plan, billing, connections -->
+<main id="vSet" class="dash st" hidden>
+  <div class="st-grid" id="setBody"></div>
+</main>
+
+<!-- signed in, no site yet -->
+<main id="vNew" class="view center" hidden>
+  <div class="hero">
+    <p class="eyebrow" id="hello"></p>
+    <button type="button" class="new-x" id="newClose" aria-label="Close">✕</button>
+    <button type="button" class="linkbtn mode-back" id="modeBack" hidden>← Other ways to start</button>
+    <h1>What should we build?</h1>
+    <p class="lead">Describe your business in a sentence or two. Bilvo will ask anything else it needs.</p>
+    <div hidden>   <!-- the choices themselves; the pills in the box below set them -->
+      <input type="radio" name="agent" value="claude" checked><input type="radio" name="agent" value="codex"><input type="radio" name="agent" value="cursor"><input type="radio" name="agent" value="copilot">
+      <input type="radio" name="bmode" value="design"><input type="radio" name="bmode" value="quick"><input type="radio" name="bmode" value="import"><input type="radio" name="bmode" value="template"><input type="radio" name="bmode" value="figma"><input type="radio" name="bmode" value="blank" checked>
+    </div>
+    <p class="ntab-hint" id="modeHint"></p>
+    <div class="ntabs" id="modeTabs" role="tablist" aria-label="How should we build it?"></div>
+    <button type="button" class="nimp" id="modeImport" hidden><span class="nimp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 5.69899C19.0653 5.76636 17.8681 6.12824 17.0379 7.20277C15.5385 9.14361 14.039 9.30556 13.0394 8.65861C11.5399 7.6882 12.8 6.11636 11.0401 5.26215C9.89313 4.70542 9.73321 3.19045 10.3716 2" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M2 11C2.7625 11.6621 3.83046 12.2682 5.08874 12.2682C7.68843 12.2682 8.20837 12.7649 8.20837 14.7518C8.20837 16.7387 8.20837 16.7387 8.72831 18.2288C9.06651 19.1981 9.18472 20.1674 8.5106 21" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M22 13.4523C21.1129 12.9411 20 12.7308 18.8734 13.5405C16.7177 15.0898 15.2314 13.806 14.5619 15.0889C13.5765 16.9775 17.0957 17.5711 14 22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg></span><span class="nimp-t"><b>Import your website</b><i>Bring a live site in, ready to edit</i></span><svg class="nimp-go" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
+    <div class="newbox"><div class="tpl-chosen" id="tplChosen" hidden></div><div class="imp-row fig-row" id="figRow" hidden><span class="fig-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2h3.5v6.5H8.5a3.25 3.25 0 0 1 0-6.5z"/><path d="M12 2h3.5a3.25 3.25 0 0 1 0 6.5H12z"/><path d="M8.5 8.5H12V15H8.5a3.25 3.25 0 0 1 0-6.5z"/><circle cx="15.5" cy="11.75" r="3.25"/><path d="M8.5 15H12v3.25A3.25 3.25 0 1 1 8.5 15z"/></svg></span><input id="figUrl" type="url" placeholder="https://www.figma.com/design/…" autocomplete="off" spellcheck="false"></div><p class="fig-note" id="figNote" hidden></p><div class="imp-row" id="impRow" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M21 15H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M21 9H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><input id="impUrl" type="url" inputmode="url" autocomplete="url" spellcheck="false" maxlength="300" placeholder="yourbusiness.com" aria-label="Your website's address"></div><textarea id="prompt" rows="4" maxlength="6000" placeholder="A website for my bakery in Austin. We sell sourdough and run weekend baking classes."></textarea>
+      <div class="newfoot">
+        <div class="aip-wrap" id="pickBig"><button type="button" class="aipick" id="planPick" aria-haspopup="menu" aria-label="Which AI plan do you have?"></button><div class="aimenu down" id="planMenu" role="menu" hidden></div></div>
+        <div class="newpick" id="pickSmall" hidden><div class="aip-wrap"><button type="button" class="aipick" id="aiPick2" aria-haspopup="menu"></button><div class="aimenu down" id="aiMenu2" role="menu" hidden></div></div></div>
+        <div class="aip-wrap mode-pill-old" hidden><button type="button" class="aipick" id="modePick" aria-haspopup="menu" aria-label="How should we build it?"></button><div class="aimenu down" id="modeMenu" role="menu" hidden></div></div>
+        <button class="btn grad" id="btnCreate">Start building</button></div></div>
+    <div class="imp-under" id="impUnder" hidden>
+      <div class="imp-zip" id="impZip"><input type="file" id="impZipFile" accept=".zip,application/zip,application/x-zip-compressed" hidden><span class="iz-txt" id="impZipTxt">Not online yet? <button type="button" class="iz-link" id="impZipPick">Upload a ZIP</button></span><button type="button" class="iz-x" id="impZipX" hidden aria-label="Use a web address instead">×</button></div>
+      <label class="imp-own"><input type="checkbox" id="impOwnBox"><span>This is my website, or I have the right to use it</span></label>
+      <p class="imp-left" id="impLeft"></p>
+    </div>
+    <div class="uns-row" id="unsRow">
+      <span class="uns-logo"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 9V0h12v9H10zm12 5h10v18H0V14h10v9h12v-9z"/></svg></span>
+      <div class="uns-txt"><b>Better photos with Unsplash</b><span>Connect your free Unsplash account so Bilvo can pick real photos for your business.</span></div>
+      <div class="uns-acts"><button class="btn sm light" id="unsConnect">Connect</button><button class="linkbtn" id="unsSkip">Skip</button></div>
+    </div>
+    <p class="err" id="createErr" hidden></p>
+    <button class="linkbtn" id="btnKeep" hidden>← Back to your sites</button>
+    <p class="fine" id="newFine">Chat while your site builds. You can close this tab at any time and the build keeps going.</p>
+  </div>
+</main>
+
+<!-- the workspace: chat (always) + visual builder (after the handover) -->
+<main id="vWs" class="ws" hidden>
+  <!-- the tools rail (2026-10-24): one fixed column on the far left for the site's tools; more go here later -->
+  <nav class="rail" id="rail" aria-label="Site tools">
+    <button title="Layer: your page and its layers" class="tool" id="tHome"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 9H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Layer</span></button>
+    <button title="Pages: every page, which are built, and page actions" class="tool" id="tPages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.75" width="15" height="18.5" rx="3.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Pages</span></button>
+    <button title="CMS: your content" class="tool" id="tCms"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M3 12H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M11 7.5L17 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7.125 7.5H7M7.25 7.5C7.25 7.63807 7.13807 7.75 7 7.75C6.86193 7.75 6.75 7.63807 6.75 7.5C6.75 7.36193 6.86193 7.25 7 7.25C7.13807 7.25 7.25 7.36193 7.25 7.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M11 16.5L17 16.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7.125 16.5H7M7.25 16.5C7.25 16.6381 7.13807 16.75 7 16.75C6.86193 16.75 6.75 16.6381 6.75 16.5C6.75 16.3619 6.86193 16.25 7 16.25C7.13807 16.25 7.25 16.3619 7.25 16.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>CMS</span></button>
+    <button title="Styles: colors and fonts" class="tool" id="tTheme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.88884 9.66294C4.39329 10 5.09552 10 6.49998 10C7.90445 10 8.60668 10 9.11113 9.66294C9.32951 9.51702 9.51701 9.32952 9.66292 9.11114C9.99998 8.60669 9.99998 7.90446 9.99998 6.5C9.99998 5.09554 9.99998 4.39331 9.66292 3.88886C9.51701 3.67048 9.32951 3.48298 9.11113 3.33706C8.60668 3 7.90445 3 6.49998 3C5.09552 3 4.39329 3 3.88884 3.33706C3.67046 3.48298 3.48296 3.67048 3.33705 3.88886C2.99998 4.39331 2.99998 5.09554 2.99998 6.5C2.99998 7.90446 2.99998 8.60669 3.33705 9.11114C3.48296 9.32952 3.67046 9.51702 3.88884 9.66294Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.8888 9.66294C15.3933 10 16.0955 10 17.5 10C18.9044 10 19.6067 10 20.1111 9.66294C20.3295 9.51702 20.517 9.32952 20.6629 9.11114C21 8.60669 21 7.90446 21 6.5C21 5.09554 21 4.39331 20.6629 3.88886C20.517 3.67048 20.3295 3.48298 20.1111 3.33706C19.6067 3 18.9044 3 17.5 3C16.0955 3 15.3933 3 14.8888 3.33706C14.6705 3.48298 14.483 3.67048 14.337 3.88886C14 4.39331 14 5.09554 14 6.5C14 7.90446 14 8.60669 14.337 9.11114C14.483 9.32952 14.6705 9.51702 14.8888 9.66294Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M3.88884 20.6629C4.39329 21 5.09552 21 6.49998 21C7.90445 21 8.60668 21 9.11113 20.6629C9.32951 20.517 9.51701 20.3295 9.66292 20.1111C9.99998 19.6067 9.99998 18.9045 9.99998 17.5C9.99998 16.0955 9.99998 15.3933 9.66292 14.8889C9.51701 14.6705 9.32951 14.483 9.11113 14.3371C8.60668 14 7.90445 14 6.49998 14C5.09552 14 4.39329 14 3.88884 14.3371C3.67046 14.483 3.48296 14.6705 3.33705 14.8889C2.99998 15.3933 2.99998 16.0955 2.99998 17.5C2.99998 18.9045 2.99998 19.6067 3.33705 20.1111C3.48296 20.3295 3.67046 20.517 3.88884 20.6629Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.8888 20.6629C15.3933 21 16.0955 21 17.5 21C18.9044 21 19.6067 21 20.1111 20.6629C20.3295 20.517 20.517 20.3295 20.6629 20.1111C21 19.6067 21 18.9045 21 17.5C21 16.0955 21 15.3933 20.6629 14.8889C20.517 14.6705 20.3295 14.483 20.1111 14.3371C19.6067 14 18.9044 14 17.5 14C16.0955 14 15.3933 14 14.8888 14.3371C14.6705 14.483 14.483 14.6705 14.337 14.8889C14 15.3933 14 16.0955 14 17.5C14 18.9045 14 19.6067 14.337 20.1111C14.483 20.3295 14.6705 20.517 14.8888 20.6629Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Styles</span></button>
+    <button title="Menu: your site's menu and dropdowns" class="tool" id="tMenu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="6" rx="3"/><rect x="3" y="12.5" width="11" height="8" rx="2.5"/><path d="M6.5 15.75h4M6.5 18h2.5"/></svg><span>Menu</span></button>
+    <button title="Blocks: ready parts to add to your page" class="tool" id="tBlocks" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><path d="M17.25 13.75v7M13.75 17.25h7"/></svg><span>Blocks</span></button>
+    <button title="SEO: how Google sees your site" class="tool" id="tSeo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12C3 7.76 3 5.64 4.32 4.32 5.64 3 7.76 3 12 3s6.36 0 7.68 1.32C21 5.64 21 7.76 21 12s0 6.36-1.32 7.68C18.36 21 16.24 21 12 21s-6.36 0-7.68-1.32C3 18.36 3 16.24 3 12Z"/><path d="M8 16.5V14M12 16.5V11M16 16.5V7.5"/></svg><span>SEO</span></button>
+    <button title="Site settings: search, redirects, domain, custom code" class="tool" id="tSettings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle cx="15" cy="7.5" r="2.5"/><circle cx="9" cy="16.5" r="2.5"/></svg><span>Settings</span></button>
+    <button title="Switch to light mode" class="tool look" id="tLook" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7L5.3 5.3"/></svg><span>Light</span></button>
+  </nav>
+  <button class="chat-open" id="chatOpen" title="Show the panel: chat, layers and components" aria-label="Show panel" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 3L9.5 21" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M5 7H6M5 10H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Panel</span></button>
+  <section class="chat" id="chat">
+    <div class="chat-head"><div class="ptabs" role="tablist"><button data-ptab="chat" class="on" role="tab"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 12C21.5 17.2467 17.2467 21.5 12 21.5C10.3719 21.5 8.8394 21.0904 7.5 20.3687C5.63177 19.362 4.37462 20.2979 3.26592 20.4658C3.09774 20.4913 2.93024 20.4302 2.80997 20.31C2.62741 20.1274 2.59266 19.8451 2.6935 19.6074C3.12865 18.5818 3.5282 16.6382 2.98341 15C2.6698 14.057 2.5 13.0483 2.5 12C2.5 6.75329 6.75329 2.5 12 2.5C17.2467 2.5 21.5 6.75329 21.5 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.1257 12H12.0007M8.125 12H8M16.125 12H16M12.2507 12C12.2507 12.1381 12.1388 12.25 12.0007 12.25C11.8627 12.25 11.7507 12.1381 11.7507 12C11.7507 11.8619 11.8627 11.75 12.0007 11.75C12.1388 11.75 12.2507 11.8619 12.2507 12ZM8.25 12C8.25 12.1381 8.13807 12.25 8 12.25C7.86193 12.25 7.75 12.1381 7.75 12C7.75 11.8619 7.86193 11.75 8 11.75C8.13807 11.75 8.25 11.8619 8.25 12ZM16.25 12C16.25 12.1381 16.1381 12.25 16 12.25C15.8619 12.25 15.75 12.1381 15.75 12C15.75 11.8619 15.8619 11.75 16 11.75C16.1381 11.75 16.25 11.8619 16.25 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Chat</span></button><button data-ptab="layers" role="tab"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.64298 3.14559L6.93816 3.93362C4.31272 5.14719 3 5.75397 3 6.75C3 7.74603 4.31272 8.35281 6.93817 9.56638L8.64298 10.3544C10.2952 11.1181 11.1214 11.5 12 11.5C12.8786 11.5 13.7048 11.1181 15.357 10.3544L17.0618 9.56638C19.6873 8.35281 21 7.74603 21 6.75C21 5.75397 19.6873 5.14719 17.0618 3.93362L15.357 3.14559C13.7048 2.38186 12.8786 2 12 2C11.1214 2 10.2952 2.38186 8.64298 3.14559Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M20.788 11.0972C20.9293 11.2959 21 11.5031 21 11.7309C21 12.7127 19.6873 13.3109 17.0618 14.5072L15.357 15.284C13.7048 16.0368 12.8786 16.4133 12 16.4133C11.1214 16.4133 10.2952 16.0368 8.64298 15.284L6.93817 14.5072C4.31272 13.3109 3 12.7127 3 11.7309C3 11.5031 3.07067 11.2959 3.212 11.0972" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M20.3767 16.2661C20.7922 16.5971 21 16.927 21 17.3176C21 18.2995 19.6873 18.8976 17.0618 20.0939L15.357 20.8707C13.7048 21.6236 12.8786 22 12 22C11.1214 22 10.2952 21.6236 8.64298 20.8707L6.93817 20.0939C4.31272 18.8976 3 18.2995 3 17.3176C3 16.927 3.20778 16.5971 3.62334 16.2661" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Layers</span></button><button data-ptab="components" role="tab"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.19671 6.83999C9.33456 7.11818 9.59244 7.37605 10.1082 7.89181C10.6239 8.40756 10.8818 8.66544 11.16 8.80329C11.6893 9.06557 12.3107 9.06557 12.84 8.80329C13.1182 8.66544 13.3761 8.40756 13.8918 7.89181C14.4076 7.37605 14.6654 7.11818 14.8033 6.83999C15.0656 6.31071 15.0656 5.68929 14.8033 5.16001C14.6654 4.88182 14.4076 4.62395 13.8918 4.10819C13.3761 3.59244 13.1182 3.33456 12.84 3.19671C12.3107 2.93443 11.6893 2.93443 11.16 3.19671C10.8818 3.33456 10.6239 3.59244 10.1082 4.10819C9.59244 4.62395 9.33456 4.88182 9.19671 5.16001C8.93443 5.68929 8.93443 6.31071 9.19671 6.83999Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M3.19671 12.84C3.33456 13.1182 3.59244 13.3761 4.10819 13.8918C4.62395 14.4076 4.88182 14.6654 5.16001 14.8033C5.68929 15.0656 6.31071 15.0656 6.83999 14.8033C7.11818 14.6654 7.37605 14.4076 7.89181 13.8918C8.40756 13.3761 8.66544 13.1182 8.80329 12.84C9.06557 12.3107 9.06557 11.6893 8.80329 11.16C8.66544 10.8818 8.40756 10.6239 7.89181 10.1082C7.37605 9.59244 7.11818 9.33456 6.83999 9.19671C6.31071 8.93443 5.68929 8.93443 5.16001 9.19671C4.88182 9.33456 4.62395 9.59244 4.10819 10.1082C3.59244 10.6239 3.33456 10.8818 3.19671 11.16C2.93443 11.6893 2.93443 12.3107 3.19671 12.84Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M15.1967 12.84C15.3346 13.1182 15.5924 13.3761 16.1082 13.8918C16.6239 14.4076 16.8818 14.6654 17.16 14.8033C17.6893 15.0656 18.3107 15.0656 18.84 14.8033C19.1182 14.6654 19.3761 14.4076 19.8918 13.8918C20.4076 13.3761 20.6654 13.1182 20.8033 12.84C21.0656 12.3107 21.0656 11.6893 20.8033 11.16C20.6654 10.8818 20.4076 10.6239 19.8918 10.1082C19.3761 9.59244 19.1182 9.33456 18.84 9.19671C18.3107 8.93443 17.6893 8.93443 17.16 9.19671C16.8818 9.33456 16.6239 9.59244 16.1082 10.1082C15.5924 10.6239 15.3346 10.8818 15.1967 11.16C14.9344 11.6893 14.9344 12.3107 15.1967 12.84Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M9.19671 18.84C9.33456 19.1182 9.59244 19.3761 10.1082 19.8918C10.6239 20.4076 10.8818 20.6654 11.16 20.8033C11.6893 21.0656 12.3107 21.0656 12.84 20.8033C13.1182 20.6654 13.3761 20.4076 13.8918 19.8918C14.4076 19.3761 14.6654 19.1182 14.8033 18.84C15.0656 18.3107 15.0656 17.6893 14.8033 17.16C14.6654 16.8818 14.4076 16.6239 13.8918 16.1082C13.3761 15.5924 13.1182 15.3346 12.84 15.1967C12.3107 14.9344 11.6893 14.9344 11.16 15.1967C10.8818 15.3346 10.6239 15.5924 10.1082 16.1082C9.59244 16.6239 9.33456 16.8818 9.19671 17.16C8.93443 17.6893 8.93443 18.3107 9.19671 18.84Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg><span>Components</span></button></div>
+      <span class="grow"></span><button class="ibtn" id="chatFold" title="Hide the panel" aria-label="Hide panel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 3L9.5 21" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M5 7H6M5 10H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button></div>
+    <div class="layers" id="layers" hidden></div>
+    <div class="layers complib" id="complib" hidden></div>
+    <div class="layers pagelist" id="pagelist" hidden></div>
+    <div class="layers blocklist" id="blocklist" hidden></div>
+    <div class="phone-note" id="phoneNote"><b>Editing works on a computer.</b> Here you can chat with Bilvo and follow your build. Open this page on a computer to edit your site.</div>
+    <div class="chat-top" id="chatTop"></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <form class="composer" id="composer">
+      <button type="button" class="needs" id="needsBar" hidden><span class="nd-dot"></span><span class="nd-t"></span><span class="nd-go">Answer now</span></button>
+      <div class="cr-low" id="crLow" hidden></div>
+      <div class="chat-prog" id="chatProg" hidden></div>
+      <div class="ctx-chip" id="ctxChip" hidden></div>
+      <div class="chips" id="upChips"></div>
+      <div class="comp-row">
+        <label class="ic-btn" title="Add photos or files (PDF, Word, text) — up to 10 at once, 20 MB each"><input type="file" id="attach" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.docx,.txt,.md,.csv,.json">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.82338 12L4.27922 10.4558C2.57359 8.75022 2.57359 5.98485 4.27922 4.27922C5.98485 2.57359 8.75022 2.57359 10.4558 4.27922L19.7208 13.5442C21.4264 15.2498 21.4264 18.0152 19.7208 19.7208C18.0152 21.4264 15.2498 21.4264 13.5442 19.7208L10.0698 16.2464C9.00379 15.1804 9.00379 13.4521 10.0698 12.386C11.1358 11.32 12.8642 11.32 13.9302 12.386L15.8604 14.3162" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></label>
+        <textarea id="input" rows="1" placeholder="Message Bilvo…" maxlength="12000"></textarea>
+        <button type="submit" class="send" id="send" title="Send" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
+        <button type="button" class="send stop" id="stop" title="Stop" aria-label="Stop" hidden>
+          <svg viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg></button>
+      </div>
+      <div class="comp-foot"><p class="comp-note" id="compNote"></p>
+        <div class="crw" id="crWrap" hidden><button type="button" class="crchip" id="crChip" aria-label="Bilvo AI credits" aria-describedby="crTip" aria-expanded="false"></button><div class="crtip" id="crTip" role="tooltip"></div></div>
+        <div class="aip-wrap"><button type="button" class="aipick" id="aiPick" aria-haspopup="menu"></button><div class="aimenu" id="aiMenu" role="menu" hidden></div></div></div>
+    </form>
+  </section>
+
+  <section class="canvas" id="canvas" hidden>
+    <!-- Text / Shape tools (shapes.js): floats at the bottom of the canvas, like Figma -->
+    <div class="draw" id="drawC" role="toolbar" aria-label="Add to the page" hidden>
+      <button type="button" data-tool="text" aria-label="Text (T)" data-tip="Text" data-key="T"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7V5.5h13V7M12 5.5v13M9.5 18.5h5"/></svg></button>
+      <i class="dr-sep" aria-hidden="true"></i>
+      <div class="dr-shape">
+        <button type="button" data-tool="shape" aria-label="Shape" data-tip="Rectangle" data-key="R"><span class="dr-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.75" y="5.75" width="14.5" height="12.5" rx="2.25"/></svg></span></button>
+        <button type="button" class="dr-more" data-shapes aria-label="All shapes" aria-haspopup="menu"><svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dr-menu" role="menu" hidden></div>
+      </div>
+      <button type="button" data-tool="image" aria-label="Image (I)" data-tip="Image" data-key="I"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.75" y="4.75" width="16.5" height="14.5" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20 15.5l-4.2-4.2a1.4 1.4 0 00-2 0L5 20"/></svg></button>
+      <i class="dr-sep" aria-hidden="true"></i>
+      <button type="button" data-tool="magic" class="dr-magic" aria-label="Ask AI: the AI builds a part right here (S)" data-tip="Ask AI to build it here" data-key="S"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.6 4.4a2 2 0 001.2 1.2l4.4 1.6-4.4 1.6a2 2 0 00-1.2 1.2L12 17.9l-1.6-4.4a2 2 0 00-1.2-1.2L4.8 10.7l4.4-1.6a2 2 0 001.2-1.2z"/><path d="M18.5 15.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Ask AI</span></button>
+      <span class="draw-tip" hidden></span>
+    </div>
+    <div class="stage" id="stage">
+      <div class="frame-wrap" id="frameWrap">
+        <div class="chrome">
+          <span class="chrome-l"><span class="dots"><i></i><i></i><i></i></span><button class="ctool" id="tUndo" title="Undo (⌘Z)" aria-label="Undo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C8.66873 3 5.76018 4.80989 4.20404 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 3V4.27816C3 6.47004 3 7.56599 3.70725 8.16512C4.4145 8.76425 5.49553 8.58408 7.6576 8.22373L9 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button></span>
+          <div class="url"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 13L12 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg><button type="button" class="host" id="urlHost" title="Rename this site">your-site</button><span class="slash">/</span>
+            <span class="url-pg"><select id="pgSel" aria-label="Page" hidden tabindex="-1"></select><button type="button" class="pgpick" id="pgPick" aria-haspopup="listbox" title="Pages"><span id="pgPickT">home</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button></span></div>
+          <span class="chrome-rr"><button class="savest" id="saveSt" type="button" aria-live="polite"></button><i class="chrome-sep" aria-hidden="true"></i><span class="chrome-r" id="chromeR"></span></span>
+        </div>
+        <iframe id="site" title="Your website"></iframe>
+      </div>
+      <div class="live-cover" id="liveCover" hidden></div>
+      <div class="busy-cover" id="busyCover" hidden><div class="live-card busy-card"></div></div>
+      <div class="edbar" id="edbar" hidden></div>
+      <div class="sechip" id="sechip" hidden></div>
+    </div>
+    <!-- the right panel (2026-11-09): Design (the properties) and AI Agent (the chat, moved here from the left on a computer) -->
+    <div class="rpanel" id="rpanel" data-tab="design">
+      <div class="rp-head"><div class="ptabs rp-tabs" id="rpTabs" role="tablist"><button type="button" role="tab" data-rp="design" class="on"><span>Design</span></button><button type="button" role="tab" data-rp="agent" id="rpAgent"><span>AI Designer</span></button></div></div>
+      <aside class="insp" id="insp" aria-label="Properties"></aside>
+      <div class="agent" id="agentPane"></div>
+    </div>
+    <div class="cmsv" id="cmsView" hidden></div>
+    <aside class="drawer" id="drawer" hidden>
+      <div class="drawer-head"><h3 id="drawerTitle"></h3><button class="ibtn" id="drawerClose" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6.00081 17.9992M17.9992 18L6 6.00085" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button></div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </section>
+
+  <div class="term-drawer" id="termDrawer" aria-hidden="true">
+    <div class="drawer-head"><h3>Workspace terminal</h3><button class="linkbtn" id="termClose">Close</button></div>
+    <iframe id="term" title="Workspace terminal" allow="clipboard-read; clipboard-write"></iframe>
+  </div>
+</main>
+
+<input type="file" id="imgPick" accept="image/*" hidden>
+<script>window.P = "{{P}}";</script>
+<script src="{{P}}/static/toast.js"></script>
+<script src="{{P}}/static/selectskin.js"></script>
+<script src="{{P}}/static/app.js"></script>
+<script src="{{P}}/static/style-order.js"></script>
+<script src="{{P}}/static/editor.js"></script>
+<script src="{{P}}/static/fontpick.js"></script>
+<script src="{{P}}/static/iconpick.js"></script>
+<script src="{{P}}/static/motion.js"></script>
+<script src="{{P}}/static/motionpanel.js"></script>
+<script src="{{P}}/static/inspector.js"></script>
+<script src="{{P}}/static/sizes-ui.js"></script>
+<script src="{{P}}/static/compsync.js"></script>
+<script src="{{P}}/static/collab.js"></script>
+<script src="{{P}}/static/comments-ui.js"></script>
+<script src="{{P}}/static/figma.js"></script>
+<script src="{{P}}/static/multi.js"></script>
+<script src="{{P}}/static/free.js"></script>
+<script src="{{P}}/static/shapes.js"></script>
+<script src="{{P}}/static/gsblocks.js"></script>
+<script src="{{P}}/static/blocks-ui.js"></script>
+<script src="{{P}}/static/gsticker.js"></script>
+<script src="{{P}}/static/ticker-ui.js"></script>
+<script src="{{P}}/static/gsslider.js"></script>
+<script src="{{P}}/static/slider-ui.js"></script>
+<script src="{{P}}/static/interact.js"></script>
+<script src="{{P}}/static/gsfaq.js"></script>
+<script src="{{P}}/static/faq-ui.js"></script>
+<script src="{{P}}/static/deco-ui.js"></script>
+<script src="{{P}}/static/gsvideo.js"></script>
+<script src="{{P}}/static/gsbooking.js"></script>
+<script src="{{P}}/static/gspopup.js"></script>
+<script src="{{P}}/static/media-ui.js"></script>
+<script src="{{P}}/static/gsembed.js"></script>
+<script src="{{P}}/static/embed-ui.js"></script>
+<script src="{{P}}/static/mpui.js"></script>
+<script src="{{P}}/static/blocks-panel.js"></script>
+<script src="{{P}}/static/addons.js"></script>
+<script src="{{P}}/static/gsform.js"></script>
+<script src="{{P}}/static/forms-ui.js"></script>
+<script src="{{P}}/static/formcms-ui.js"></script>
+<script src="{{P}}/static/cpicker.js"></script>
+<script src="{{P}}/static/dash.js"></script>
+<script src="{{P}}/static/settings.js"></script>
+<script src="{{P}}/static/mcp-ui.js"></script>
+<script src="{{P}}/static/appnav.js"></script>
+<script src="{{P}}/static/cms.js"></script>
+<script src="{{P}}/static/i18n.js"></script>
+<script>/* Mac app keeps its own sign-in words (2026-11-12: "update this text in the web version. It can stay in Mac app version"); window.BilvoDesktop is set by the app before the page runs */if(window.BilvoDesktop&&window.BilvoDesktop.app)document.querySelectorAll("[data-mac]").forEach(function(e){e.innerHTML=e.getAttribute("data-mac")});</script>
+</body>
+</html>

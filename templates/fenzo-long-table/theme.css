@@ -1,0 +1,34 @@
+/* Bilvo theme — this site's colors and fonts, all in one place. The builder's Style panel edits it. */
+/* gs-labels: {"--gs-c1": "Text 1", "--gs-c2": "Text 2", "--gs-c3": "Text 3", "--gs-c4": "Color 4", "--gs-c5": "Color 5", "--gs-c6": "Color 6", "--gs-c7": "Color 7", "--gs-c8": "Color 8", "--gs-c9": "Color 9", "--gs-c10": "Color 10", "--gs-c11": "Color 11", "--gs-c12": "Button 12", "--gs-c13": "Button 13", "--gs-c14": "Color 14", "--gs-c15": "Text 15", "--gs-c16": "Background 16", "--gs-font-3": "Font 1", "--gs-font-4": "Font 2"} */
+:root {
+  --gs-bg: #eeeeee;   /* Background */
+  --gs-surface: color-mix(in srgb, var(--gs-text) 5%, var(--gs-bg));   /* Cards and bands */
+  --gs-text: #1a0e33;   /* Text and headings */
+  --gs-muted: color-mix(in srgb, var(--gs-text) 65%, var(--gs-bg));   /* Secondary text */
+  --gs-border: color-mix(in srgb, var(--gs-text) 14%, var(--gs-bg));   /* Lines and borders */
+  --gs-brand: #cc0d50;   /* Brand (buttons, links) */
+  --gs-on-brand: #ffffff;   /* Text on brand */
+  --gs-accent: var(--gs-brand);   /* Accent */
+  --gs-dark: #1d1d1d;   /* Dark sections */
+  --gs-on-dark: #ffffff;   /* Text on dark */
+  --gs-font-heading: "Gloock", Georgia, 'Times New Roman', serif;   /* Headings */
+  --gs-font-body: "Inter", system-ui, -apple-system, 'Segoe UI', sans-serif;   /* Body text */
+  --gs-c1: #ffffff;   /* Text 1 */
+  --gs-c2: #475b44;   /* Text 2 */
+  --gs-c3: #d7d7d7;   /* Text 3 */
+  --gs-c4: #003c45;   /* Color 4 */
+  --gs-c5: #266433;   /* Color 5 */
+  --gs-c6: #b23f14;   /* Color 6 */
+  --gs-c7: #e2dc54;   /* Color 7 */
+  --gs-c8: #10511d;   /* Color 8 */
+  --gs-c9: #cc4a1a;   /* Color 9 */
+  --gs-c10: #e25826;   /* Color 10 */
+  --gs-c11: #f6e2d8;   /* Color 11 */
+  --gs-c12: #ff4f79;   /* Button 12 */
+  --gs-c13: #b8124a;   /* Button 13 */
+  --gs-c14: #fed5da;   /* Color 14 */
+  --gs-c15: #ffbe0b;   /* Text 15 */
+  --gs-c16: #0b2a66;   /* Background 16 */
+  --gs-font-3: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;   /* Font 1 */
+  --gs-font-4: "Aboreto", "Cinzel", Georgia, serif;   /* Font 2 */
+}

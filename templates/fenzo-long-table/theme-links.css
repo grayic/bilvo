@@ -1,0 +1,35 @@
+/* Bilvo theme links — points this design's own color/font variables at theme.css. Made by the builder. */
+:root {
+  --bg: var(--gs-bg);
+  --surface: var(--gs-c1);
+  --surface-2: var(--gs-c3);
+  --band: var(--gs-text);
+  --band-2: var(--gs-c16);
+  --shade: var(--gs-dark);
+  --text: var(--gs-text);
+  --text-2: var(--gs-c2);
+  --muted: var(--gs-c2);
+  --on-dark: var(--gs-c1);
+  --on-dark-2: var(--gs-c3);
+  --on-photo: var(--gs-bg);
+  --line: var(--gs-c2);
+  --line-2: var(--gs-c3);
+  --line-dark: color-mix(in srgb, var(--gs-c1) 28.0%, transparent);
+  --accent: var(--gs-brand);
+  --accent-hi: var(--gs-c12);
+  --accent-deep: var(--gs-c13);
+  --accent-soft: var(--gs-c14);
+  --on-accent: var(--gs-c1);
+  --zest: var(--gs-c15);
+  --success: var(--gs-c5);
+  --warning: var(--gs-c7);
+  --danger: var(--gs-c6);
+  --info: var(--gs-c4);
+  --font: var(--gs-font-body);
+  --font-display: var(--gs-font-heading);
+}
+@import url("https://fonts.googleapis.com/css2?family=Gloock:wght@400&family=Inter:wght@400;500&display=swap");
+:root {
+  --font-display: var(--gs-font-heading);
+  --font: var(--gs-font-body);
+}
