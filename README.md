@@ -2,11 +2,13 @@
 
 # Bilvo Self-Hosted
 
-**A free, self-hosted AI website builder with a visual editor.**
-Describe your business, let your own AI (Claude Code, OpenAI Codex, Cursor or GitHub Copilot) build the website, then
-edit every detail visually and download it as plain HTML and CSS you can host anywhere.
+**The beautifully crafted, self-hosted AI website builder: a free alternative to Webflow, Framer, Wix and Squarespace.**
 
-[Website](https://bilvo.io) · [Run it in 1 command](#quick-start) · [Features](#features) · [FAQ](#faq) · [Bilvo Cloud](#bilvo-self-hosted-vs-bilvo-cloud)
+Describe your business and watch your own AI (Claude Code, OpenAI Codex, Cursor or GitHub Copilot) build the whole
+website. Then shape every detail in a calm, polished visual editor, and download it as clean HTML and CSS you can host
+anywhere.
+
+[Website](https://bilvo.io) · [Run it in 1 command](#quick-start) · [Features](#features) · [vs Webflow, Framer, Wix](#is-bilvo-an-alternative-to-webflow-framer-wix-or-squarespace) · [FAQ](#faq) · [Bilvo Cloud](#bilvo-self-hosted-vs-bilvo-cloud)
 
 [![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-blue)](LICENSE)
 [![Fair Source](https://img.shields.io/badge/Fair%20Source-yes-brightgreen)](https://fair.io)
@@ -22,7 +24,7 @@ edit every detail visually and download it as plain HTML and CSS you can host an
 Bilvo Self-Hosted is the free, self-hosted edition of [Bilvo](https://bilvo.io), an AI website builder and visual
 website editor. It runs on your own computer or server with Docker. You bring your own AI: sign in with your Claude,
 ChatGPT, Cursor or Copilot plan, or paste an API key. The AI builds a complete multi-page website from a short
-description of your business. You then change anything by hand in a visual editor, like Webflow or Framer: text,
+description of your business. You then change anything by hand in a visual editor, like Webflow, Framer, Wix or Squarespace: text,
 pictures, layout, styles, components, CMS collections, forms, animations, languages and SEO.
 
 When you're done, you **download the website as plain static files** (HTML, CSS, JavaScript and images). There is no
@@ -31,6 +33,21 @@ own server.
 
 **Who it's for:** freelancers, designers, agencies, developers and small businesses who want a visual website builder
 they control, with no monthly fee and no hosting lock-in.
+
+## Designed with care
+
+Bilvo is built for people who care how things look and feel. Every screen was designed with the same attention we put
+into the websites it makes.
+
+- **A calm, uncluttered workspace.** A dark, focused interface where your website is the star. Panels appear when you
+  need them and stay out of the way when you don't.
+- **Direct and visual.** Click anything on the page to change it. Drag to reorder, resize and space things out, and see
+  the result instantly on desktop, tablet and phone.
+- **Thoughtful details.** Smooth motion, clear labels in plain words, sensible defaults, helpful empty states and undo
+  for everything.
+- **Fast.** Plain JavaScript with no heavy framework, built to stay quick on large, multi-page sites.
+- **Beautiful results.** AI-built sites start with considered typography, spacing and colour, so they look designed,
+  not generated.
 
 ## Features
 
@@ -122,10 +139,24 @@ Bilvo Self-Hosted is **Fair Source**: the full source code is public under the F
 website builder or hosting product. Two years after each release, that release becomes open source under the Apache
 License 2.0.
 
-### Is it a self-hosted alternative to Webflow, Framer or Wix?
-Yes. Bilvo gives you a similar visual editor, CMS, components and responsive design tools, but it runs on your own
-machine and exports plain HTML and CSS, so there is no per-site fee and no hosting lock-in. On top of that, AI builds
-the first version of the site for you.
+### Is Bilvo an alternative to Webflow, Framer, Wix or Squarespace?
+Yes. Bilvo Self-Hosted is a free, self-hosted alternative to Webflow, Framer, Wix and Squarespace. You get a visual
+editor, CMS, components, forms, animations and desktop, tablet and phone design, plus AI that builds the first version
+of the site for you. The difference: it runs on your own computer or server, has no monthly or per-site fee, and exports
+plain HTML and CSS, so you can host the site anywhere and are never locked in.
+
+| | Bilvo Self-Hosted | Webflow | Framer | Wix | Squarespace |
+|---|---|---|---|---|---|
+| Price | Free | Monthly plans | Monthly plans | Monthly plans | Monthly plans |
+| Self-hosted, on your own machine | ✓ | ✗ | ✗ | ✗ | ✗ |
+| AI builds the whole site with your own AI plan | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Visual editor and CMS | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Export the full site as static HTML | ✓ | Partly (paid, no CMS pages) | ✗ | ✗ | ✗ |
+| Host anywhere, no lock-in | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Source code available | ✓ | ✗ | ✗ | ✗ | ✗ |
+
+<sub>Comparison based on each product's public features as of December 2026. Webflow, Framer, Wix and Squarespace are
+trademarks of their owners. Bilvo is not affiliated with or endorsed by them.</sub>
 
 ### Which AI models does it work with?
 Claude Code (Anthropic), Codex (OpenAI), Cursor and GitHub Copilot. You sign in with your existing plan inside Bilvo,
